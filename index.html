@@ -225,33 +225,48 @@ button:active{transform:scale(.94)}
 .qb{background:#eee;border:none;color:#333;width:28px;height:28px;border-radius:6px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .qn{font-weight:700;font-size:14px;min-width:20px;text-align:center}
 .vacio{text-align:center;padding:40px 0;color:var(--sub);font-size:15px}
-.form{margin-top:20px}
-.lbl{font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;color:#666;letter-spacing:.5px;margin-bottom:6px;display:block}
-.inp{width:100%;background:#f5f5f5;border:1px solid #ddd;color:var(--negro);padding:11px 14px;border-radius:8px;font-size:15px;font-family:"PT Sans",sans-serif;margin-bottom:14px;outline:none}
+.form{margin-top:12px}
+.fstep{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid #f0f0f0}
+.fstep:last-of-type{border-bottom:none}
+.fnum{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--negro);color:#fff;font-family:"Domine",serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.fbody{flex:1;min-width:0}
+.lbl{font-family:"PT Sans",sans-serif;font-size:12px;font-weight:800;color:#888;letter-spacing:.6px;margin-bottom:10px;display:block}
+.inp{width:100%;background:transparent;border:none;border-bottom:1.5px solid #ddd;border-radius:0;color:var(--negro);padding:8px 2px;font-size:15.5px;font-family:"PT Sans",sans-serif;margin-bottom:0;outline:none}
 .inp:focus{border-color:var(--rojo)}
-.entrega{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.pagos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.po{background:#f5f5f5;border:2px solid #ddd;border-radius:8px;padding:12px;cursor:pointer;text-align:center}
-.po.on{border-color:var(--rojo);background:#fff0f0}
+.inp::placeholder{color:#aaa}
+.entrega{margin-bottom:0}
+.pagos{margin-bottom:0}
+.po{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;border-bottom:1px solid #f3f3f3}
+.entrega .po:last-child,.pagos .po:last-child{border-bottom:none}
 .po input{display:none}
-.pi{font-size:22px;margin-bottom:4px}
-.pn{font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800}
-.mp-box{display:none;background:#009EE3;border-radius:8px;padding:14px;margin-bottom:16px;text-align:center}
+.po-left{display:flex;align-items:center;gap:12px}
+.po-left svg{width:19px;height:19px;color:#999;flex-shrink:0}
+.po.on .po-left svg{color:var(--rojo)}
+.pn{font-family:"PT Sans",sans-serif;font-size:14px;font-weight:700;color:#333}
+.po.on .pn{color:var(--negro)}
+.po-dot{width:19px;height:19px;border-radius:50%;border:2px solid #d8d8d8;flex-shrink:0;position:relative}
+.po.on .po-dot{border-color:var(--rojo)}
+.po.on .po-dot::after{content:"";position:absolute;inset:3px;background:var(--rojo);border-radius:50%}
+#dirWrap{margin-top:14px}
+.mp-box{display:none;background:#f3faff;border-radius:10px;padding:16px;margin-top:4px}
 .mp-box.show{display:block}
-.mp-label{font-family:"PT Sans",sans-serif;font-size:11px;color:#fff;opacity:.9;letter-spacing:.5px;margin-bottom:6px}
-.mp-alias{font-family:"Domine",serif;font-size:19px;font-weight:700;color:#fff;letter-spacing:0;margin-bottom:10px}
-.mp-copy{background:#fff;color:#009EE3;border:none;padding:7px 18px;border-radius:6px;font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;cursor:pointer}
+.mp-label{font-family:"PT Sans",sans-serif;font-size:10.5px;color:#009EE3;letter-spacing:1px;font-weight:800;margin-bottom:5px}
+.mp-aliasrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.mp-alias{font-family:"Domine",serif;font-size:19px;font-weight:700;color:var(--negro);letter-spacing:0}
+.mp-copy{background:#009EE3;color:#fff;border:none;padding:7px 15px;border-radius:7px;font-family:"PT Sans",sans-serif;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
 .mp-copy.copied{background:#166534;color:#fff}
-.mp-nota{font-size:10.5px;color:#fff;opacity:.9;margin-top:10px;line-height:1.4}
-.confirm-box{display:none;align-items:center;gap:8px;background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.mp-nota{font-size:10.5px;color:#666;margin-top:0;line-height:1.5}
+.confirm-box{display:none;align-items:center;gap:10px;margin-top:12px}
 .confirm-box.show{display:flex}
-.confirm-box input[type=checkbox]{width:20px;height:20px;accent-color:var(--rojo);flex-shrink:0}
-.confirm-box label{font-size:12.5px;color:var(--negro);line-height:1.4}
-.tbar{display:flex;justify-content:space-between;align-items:center;background:#f5f5f5;border-radius:8px;padding:14px;margin-bottom:16px}
-.tlbl{font-family:"PT Sans",sans-serif;font-size:15px;font-weight:800;color:#666}
-.tval{font-family:"Domine",serif;font-size:24px;font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
-.sbtn{width:100%;background:var(--verde);border:none;color:#fff;padding:15px;border-radius:8px;font-family:"PT Sans",sans-serif;font-size:17px;font-weight:900;cursor:pointer;letter-spacing:1px}
-.sbtn:hover{background:#1eb954;transform:scale(1.03);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.confirm-box input[type=checkbox]{width:19px;height:19px;accent-color:var(--rojo);flex-shrink:0}
+.confirm-box label{font-size:12.5px;color:#444;line-height:1.4}
+.fbottom{margin-top:6px;padding-top:18px;border-top:2px solid var(--negro)}
+.tbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.tlbl{font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;color:#888;letter-spacing:.5px}
+.tval{font-family:"Domine",serif;font-size:27px;font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
+.sbtn{width:100%;background:var(--verde);border:none;color:#fff;padding:16px;border-radius:12px;font-family:"PT Sans",sans-serif;font-size:16px;font-weight:900;cursor:pointer;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px}
+.sbtn svg{width:19px;height:19px;flex-shrink:0}
+.sbtn:hover{background:#1eb954;transform:scale(1.02);box-shadow:0 6px 16px rgba(0,0,0,.22)}
 .sbtn:disabled{background:#ccc;cursor:not-allowed}
 
 /* WHATSAPP FLOTANTE */
@@ -513,54 +528,83 @@ header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:cen
     </div>
     <div id="cc"></div>
     <div class="form" id="frm" style="display:none">
-      <label class="lbl">TU NOMBRE</label>
-      <input class="inp" id="inp_n" type="text" placeholder="&iquest;C&oacute;mo te llamas?">
-
-      <label class="lbl">COMO LO QUERES RECIBIR</label>
-      <div class="entrega">
-        <label class="po on" id="pd" onclick="selEntrega('domicilio')">
-          <input type="radio" name="entrega" checked>
-          <div class="pi">&#128666;</div><div class="pn">Envio a domicilio</div>
-        </label>
-        <label class="po" id="pr" onclick="selEntrega('retiro')">
-          <input type="radio" name="entrega">
-          <div class="pi">&#127970;</div><div class="pn">Retiro en local</div>
-        </label>
-      </div>
-      <div id="dirWrap">
-        <label class="lbl">DIRECCION DE ENTREGA</label>
-        <input class="inp" id="inp_d" type="text" placeholder="Calle y n&uacute;mero, La Plata">
+      <div class="fstep">
+        <div class="fnum">1</div>
+        <div class="fbody">
+          <label class="lbl">TU NOMBRE</label>
+          <input class="inp" id="inp_n" type="text" placeholder="&iquest;C&oacute;mo te llamas?">
+        </div>
       </div>
 
-      <label class="lbl">TELEFONO</label>
-      <input class="inp" id="inp_t" type="tel" placeholder="Tu n&uacute;mero de contacto">
+      <div class="fstep">
+        <div class="fnum">2</div>
+        <div class="fbody">
+          <label class="lbl">COMO LO QUERES RECIBIR</label>
+          <div class="entrega">
+            <label class="po on" id="pd" onclick="selEntrega('domicilio')">
+              <input type="radio" name="entrega" checked>
+              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="13" height="8"></rect><path d="M15 11h3l3 3v2h-6z"></path><circle cx="6.5" cy="18.5" r="2"></circle><circle cx="17.5" cy="18.5" r="2"></circle></svg><div class="pn">Envio a domicilio</div></div>
+              <div class="po-dot"></div>
+            </label>
+            <label class="po" id="pr" onclick="selEntrega('retiro')">
+              <input type="radio" name="entrega">
+              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9.5 20v-6h5v6"></path></svg><div class="pn">Retiro en local</div></div>
+              <div class="po-dot"></div>
+            </label>
+          </div>
+          <div id="dirWrap">
+            <label class="lbl">DIRECCION DE ENTREGA</label>
+            <input class="inp" id="inp_d" type="text" placeholder="Calle y n&uacute;mero, La Plata">
+          </div>
+        </div>
+      </div>
 
-      <label class="lbl">FORMA DE PAGO</label>
-      <div class="pagos">
-        <label class="po on" id="pt" onclick="selPago('transferencia')">
-          <input type="radio" name="pago" checked>
-          <div class="pi">&#128242;</div><div class="pn">Transferencia</div>
-        </label>
-        <label class="po" id="pe" onclick="selPago('efectivo')">
-          <input type="radio" name="pago">
-          <div class="pi">&#128181;</div><div class="pn">Efectivo</div>
-        </label>
+      <div class="fstep">
+        <div class="fnum">3</div>
+        <div class="fbody">
+          <label class="lbl">TELEFONO</label>
+          <input class="inp" id="inp_t" type="tel" placeholder="Tu n&uacute;mero de contacto">
+        </div>
       </div>
-      <div class="mp-box" id="mpBox">
-        <div class="mp-label">TRANSFERI A ESTE ALIAS</div>
-        <div class="mp-alias" id="mpAlias">jrbebidas</div>
-        <button class="mp-copy" id="mpCopyBtn" onclick="copiarAlias()">Copiar alias</button>
-        <div class="mp-nota">Abri Mercado Pago, transferi el total del pedido (precio con transferencia), y despues confirma abajo para enviar el pedido por WhatsApp.</div>
+
+      <div class="fstep">
+        <div class="fnum">4</div>
+        <div class="fbody">
+          <label class="lbl">FORMA DE PAGO</label>
+          <div class="pagos">
+            <label class="po on" id="pt" onclick="selPago('transferencia')">
+              <input type="radio" name="pago" checked>
+              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><div class="pn">Transferencia</div></div>
+              <div class="po-dot"></div>
+            </label>
+            <label class="po" id="pe" onclick="selPago('efectivo')">
+              <input type="radio" name="pago">
+              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle></svg><div class="pn">Efectivo</div></div>
+              <div class="po-dot"></div>
+            </label>
+          </div>
+          <div class="mp-box" id="mpBox">
+            <div class="mp-label">TRANSFERI A ESTE ALIAS</div>
+            <div class="mp-aliasrow">
+              <span class="mp-alias" id="mpAlias">jrbebidas</span>
+              <button class="mp-copy" id="mpCopyBtn" onclick="copiarAlias()">Copiar</button>
+            </div>
+            <div class="mp-nota">Abri Mercado Pago, transferi el total del pedido (precio con transferencia), y despues confirma abajo para enviar el pedido por WhatsApp.</div>
+          </div>
+          <div class="confirm-box" id="confirmBox">
+            <input type="checkbox" id="chkTransferido" onchange="toggleEnviarBtn()">
+            <label for="chkTransferido">Ya hice la transferencia y quiero enviar el pedido</label>
+          </div>
+        </div>
       </div>
-      <div class="confirm-box" id="confirmBox">
-        <input type="checkbox" id="chkTransferido" onchange="toggleEnviarBtn()">
-        <label for="chkTransferido">Ya hice la transferencia y quiero enviar el pedido</label>
+
+      <div class="fbottom">
+        <div class="tbar">
+          <span class="tlbl">TOTAL</span>
+          <span class="tval" id="tv">$0</span>
+        </div>
+        <button class="sbtn" onclick="enviarPedido()"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.888 11.888 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>ENVIAR PEDIDO POR WHATSAPP</button>
       </div>
-      <div class="tbar">
-        <span class="tlbl">TOTAL</span>
-        <span class="tval" id="tv">$0</span>
-      </div>
-      <button class="sbtn" onclick="enviarPedido()">ENVIAR PEDIDO POR WHATSAPP</button>
     </div>
   </div>
 </div>
