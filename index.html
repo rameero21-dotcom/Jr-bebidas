@@ -548,7 +548,7 @@ header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:cen
       </div>
       <div class="mp-box" id="mpBox">
         <div class="mp-label">TRANSFERI A ESTE ALIAS</div>
-        <div class="mp-alias" id="mpAlias">Ramiro.dlz</div>
+        <div class="mp-alias" id="mpAlias">jrbebidas</div>
         <button class="mp-copy" id="mpCopyBtn" onclick="copiarAlias()">Copiar alias</button>
         <div class="mp-nota">Abri Mercado Pago, transferi el total del pedido (precio con transferencia), y despues confirma abajo para enviar el pedido por WhatsApp.</div>
       </div>
@@ -1103,7 +1103,7 @@ function selPago(t) {
 }
 
 function copiarAlias() {
-  var alias = "Ramiro.dlz";
+  var alias = "jrbebidas";
   navigator.clipboard.writeText(alias).then(function() {
     var btn = document.getElementById("mpCopyBtn");
     btn.textContent = "Copiado!";
@@ -1225,7 +1225,7 @@ function enviarPedido() {
   msg += entrega === "domicilio" ? ("Entrega: Envío a domicilio\nDirección: " + d + "\n") : "Entrega: Retiro en local\n";
   msg += "Tel: " + t + "\n";
   if (pago === "transferencia") {
-    msg += "Pago: Transferencia ABONADA a alias Ramiro.dlz\n\n";
+    msg += "Pago: Transferencia ABONADA a alias jrbebidas\n\n";
   } else {
     msg += "Pago: Efectivo (se paga al recibir)\n\n";
   }
