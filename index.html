@@ -261,6 +261,7 @@ button:active{transform:scale(.94)}
 .confirm-box input[type=checkbox]{width:19px;height:19px;accent-color:var(--rojo);flex-shrink:0}
 .confirm-box label{font-size:12.5px;color:#444;line-height:1.4}
 .fbottom{margin-top:6px;padding-top:18px;border-top:2px solid var(--negro)}
+.tdto{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:12.5px;font-weight:700;color:#1a9e52}
 .tbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .tlbl{font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;color:#888;letter-spacing:.5px}
 .tval{font-family:"Domine",serif;font-size:27px;font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
@@ -599,6 +600,10 @@ header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:cen
       </div>
 
       <div class="fbottom">
+        <div class="tdto" id="tdto" style="display:none">
+          <span>Descuento 5% por retiro en local</span>
+          <span id="tdtoval">-$0</span>
+        </div>
         <div class="tbar">
           <span class="tlbl">TOTAL</span>
           <span class="tval" id="tv">$0</span>
@@ -614,6 +619,7 @@ var WA = "5492212008319";
 var carrito = {};
 var pago = "transferencia";
 var entrega = "domicilio";
+var DTO_RETIRO = 0.05; // 5% de descuento retirando en el local
 var catActiva = null;
 var busqueda = "";
 var orden = "recom";
@@ -1118,6 +1124,7 @@ function selEntrega(t){
   document.getElementById("pd").classList.toggle("on", t === "domicilio");
   document.getElementById("pr").classList.toggle("on", t === "retiro");
   document.getElementById("dirWrap").style.display = t === "domicilio" ? "block" : "none";
+  renderCarrito();
 }
 
 function selPago(t) {
@@ -1176,7 +1183,7 @@ function buscarProd(id){
   return null;
 }
 
-function calcTotal() {
+function calcSubtotal() {
   var t = 0;
   for (var k in carrito) {
     var pr = buscarProd(k);
@@ -1184,6 +1191,10 @@ function calcTotal() {
     t += unit * carrito[k].qty;
   }
   return t;
+}
+function calcTotal() {
+  var sub = calcSubtotal();
+  return entrega === "retiro" ? Math.round(sub * (1 - DTO_RETIRO)) : sub;
 }
 
 function renderCarrito() {
@@ -1218,7 +1229,16 @@ function renderCarrito() {
   }
   cc.innerHTML = html;
   frm.style.display = "block";
-  document.getElementById("tv").textContent = fmt(calcTotal());
+  var sub = calcSubtotal();
+  var tot = calcTotal();
+  var tdto = document.getElementById("tdto");
+  if (entrega === "retiro") {
+    tdto.style.display = "flex";
+    document.getElementById("tdtoval").textContent = "-" + fmt(sub - tot);
+  } else {
+    tdto.style.display = "none";
+  }
+  document.getElementById("tv").textContent = fmt(tot);
   toggleEnviarBtn();
 }
 
@@ -1274,7 +1294,13 @@ function enviarPedido() {
     var unit = pago === "transferencia" && pr ? pr.pe : it.p;
     msg += "- " + it.n + " x" + it.qty + " = " + fmt(unit * it.qty) + "\n";
   }
-  msg += "\nTOTAL: " + fmt(calcTotal());
+  var sub = calcSubtotal();
+  var tot = calcTotal();
+  if (entrega === "retiro") {
+    msg += "\nSubtotal: " + fmt(sub);
+    msg += "\nDescuento 5% por retiro en local: -" + fmt(sub - tot);
+  }
+  msg += "\nTOTAL: " + fmt(tot);
   window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
