@@ -237,6 +237,7 @@ button:active{transform:scale(.94)}
 .entrega{margin-bottom:0}
 .pagos{margin-bottom:0}
 .po{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;border-bottom:1px solid #f3f3f3}
+.po-disabled{opacity:.4;pointer-events:none}
 .entrega .po:last-child,.pagos .po:last-child{border-bottom:none}
 .po input{display:none}
 .po-left{display:flex;align-items:center;gap:12px}
@@ -572,6 +573,7 @@ header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:cen
         <div class="fnum">4</div>
         <div class="fbody">
           <label class="lbl">FORMA DE PAGO</label>
+          <div class="mp-nota" id="pagoRetiroNota" style="display:none;margin-bottom:8px">Retirando en el local se paga únicamente en efectivo.</div>
           <div class="pagos">
             <label class="po on" id="pt" onclick="selPago('transferencia')">
               <input type="radio" name="pago" checked>
@@ -1155,11 +1157,17 @@ function selEntrega(t){
   document.getElementById("pd").classList.toggle("on", t === "domicilio");
   document.getElementById("pr").classList.toggle("on", t === "retiro");
   document.getElementById("dirWrap").style.display = t === "domicilio" ? "block" : "none";
+  // Retirando en el local se paga solo en efectivo: la transferencia queda
+  // deshabilitada y se fuerza el pago a efectivo.
+  document.getElementById("pt").classList.toggle("po-disabled", t === "retiro");
+  document.getElementById("pagoRetiroNota").style.display = t === "retiro" ? "block" : "none";
+  if (t === "retiro" && pago === "transferencia") selPago("efectivo");
   renderCarrito();
   actuBadge();
 }
 
 function selPago(t) {
+  if (t === "transferencia" && entrega === "retiro") return;
   pago = t;
   document.getElementById("pt").classList.toggle("on", t === "transferencia");
   document.getElementById("pe").classList.toggle("on", t === "efectivo");
