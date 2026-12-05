@@ -639,6 +639,11 @@ if (META_PIXEL_ID) {
 function medir(evento, datos) {
   if (window.fbq) fbq("track", evento, datos || {});
 }
+// Consultas directas: boton flotante y link del pie. El envio del carrito se mide aparte como "Lead".
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+  if (a) medir("Contact", {content_category: a.classList.contains("wa-float") ? "boton_flotante" : "pie_de_pagina"});
+});
 // Marca en el mensaje de WhatsApp los pedidos de quien llego desde Instagram o Facebook.
 var origenPedido = (function(){
   var q = new URLSearchParams(location.search);
