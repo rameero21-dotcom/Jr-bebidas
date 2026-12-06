@@ -138,11 +138,11 @@ button:active{transform:scale(.94)}
 .pprice-oldlbl{text-decoration:none;font-size:9.5px;margin-left:2px}
 .pprice{font-family:"Domine",serif;font-size:16.5px;font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
 .pprice-tag{font-size:9px;color:var(--sub);font-weight:600;margin-left:4px;text-transform:uppercase}
-.addrow{display:flex;gap:6px;align-items:stretch}
-.stepwrap{display:flex;align-items:center;gap:6px;background:#f2f2f2;border-radius:6px;padding:0 6px;flex:none}
+.addrow{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.stepwrap{display:flex;align-items:center;justify-content:center;gap:6px;background:#f2f2f2;border-radius:6px;padding:0 6px;flex:1 0 auto;min-height:34px}
 .stepbtn{width:22px;height:100%;border:none;background:transparent;font-weight:800;font-size:14px;cursor:pointer;color:var(--negro);padding:8px 0}
 .stepval{min-width:14px;text-align:center;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
-.abtn{flex:1;width:100%;background:var(--negro);border:none;color:#fff;padding:9px;border-radius:6px;font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;cursor:pointer;letter-spacing:.5px;transition:transform .16s cubic-bezier(.22,.61,.36,1),background-color .2s ease}
+.abtn{flex:100 1 96px;white-space:nowrap;background:var(--negro);border:none;color:#fff;padding:9px;border-radius:6px;font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;cursor:pointer;letter-spacing:.5px;transition:transform .16s cubic-bezier(.22,.61,.36,1),background-color .2s ease}
 .abtn:hover{background:var(--rojo-osc);transform:scale(1.045);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .abtn.si{background:#166534}
 .abtn.pulse{transform:scale(1.06)}
