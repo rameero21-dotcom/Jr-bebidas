@@ -43,13 +43,20 @@ button:active{transform:scale(.94)}
 #catBody.cb-fade{opacity:0;transform:translateY(10px)}
 
 /* HERO */
-@keyframes heroKen{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes heroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes heroGrow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
 @keyframes heroWipe{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .hero{background:#0a0a0a;position:relative;overflow:hidden;min-height:92vh}
 @media(min-width:760px){.hero{min-height:86vh}}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;animation:heroKen 18s ease-in-out infinite alternate}
+.hero-slider{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hero-slider::-webkit-scrollbar{display:none}
+.hero-slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-edges{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,transparent 16%,transparent 84%,rgba(0,0,0,.65) 100%)}
+.hero-dots{position:absolute;left:0;right:0;bottom:26px;z-index:2;display:flex;justify-content:center;gap:6px}
+@media(max-width:520px){.hero-dots{bottom:auto;top:280px}}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .25s ease,transform .25s ease}
+.hero-dot.on{background:#fff;transform:scale(1.3)}
 .hero-grade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(10,6,5,.94) 0%,rgba(20,8,6,.65) 36%,rgba(30,10,6,.2) 60%,transparent 100%),linear-gradient(0deg,rgba(10,6,5,.6) 0%,transparent 34%),radial-gradient(ellipse at 88% 12%,rgba(227,30,36,.12),transparent 55%)}
 .hero-grain{position:absolute;inset:0;z-index:1;opacity:.05;mix-blend-mode:overlay;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>')}
 .hero-bar{position:absolute;left:0;right:0;height:18px;background:#000;z-index:3}
@@ -406,9 +413,19 @@ header.compact .ht span{font-size:8.5px!important}
 </header>
 
 <div class="hero" id="inicio">
-  <video class="hero-video" autoplay muted loop playsinline poster="images/hero/hero-aperitivos.jpg">
-    <source src="images/hero/hero-bg-video.mp4" type="video/mp4">
-  </video>
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide">
+      <video class="hero-media" autoplay muted loop playsinline poster="images/hero/hero-juli-poster.jpg">
+        <source src="images/hero/hero-juli.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-skyy.jpg" alt="Skyy Infusions" loading="lazy"></div>
+    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-gordons-beefeater.jpg" alt="Gordon's y Beefeater" loading="lazy"></div>
+    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-baileys-sheridans-jager.jpg" alt="Baileys, Sheridan's y Jagermeister" loading="lazy"></div>
+    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-malibu-campari-fernet.jpg" alt="Malibu, Campari, Fernet, Aperol y Buhero Negro" loading="lazy"></div>
+  </div>
+  <div class="hero-edges"></div>
+  <div class="hero-dots" id="heroDots"></div>
   <div class="hero-grade"></div>
   <div class="hero-grain"></div>
   <div class="hero-bar top"></div>
@@ -830,6 +847,33 @@ function setHero(i){
 function cicloHero(){
   heroTimer = setInterval(function(){ setHero((heroIdx+1)%heroItems.length); }, 5000);
 }
+
+/* ---------- HERO SLIDER (video + fotos, deslizable) ---------- */
+(function initHeroSlider(){
+  var slider = document.getElementById("heroSlider");
+  var dotsWrap = document.getElementById("heroDots");
+  if (!slider || !dotsWrap) return;
+  var slides = slider.querySelectorAll(".hero-slide");
+  slides.forEach(function(_, i){
+    var dot = document.createElement("span");
+    dot.className = "hero-dot" + (i === 0 ? " on" : "");
+    dot.addEventListener("click", function(){
+      slider.scrollTo({left: slider.clientWidth * i, behavior: "smooth"});
+    });
+    dotsWrap.appendChild(dot);
+  });
+  var dots = dotsWrap.querySelectorAll(".hero-dot");
+  var tick = false;
+  slider.addEventListener("scroll", function(){
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function(){
+      tick = false;
+      var idx = Math.round(slider.scrollLeft / slider.clientWidth);
+      dots.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+    });
+  }, {passive:true});
+})();
 
 /* ---------- CATALOGO ---------- */
 function catCounts(){
