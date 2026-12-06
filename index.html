@@ -50,8 +50,17 @@ button:active{transform:scale(.94)}
 @media(min-width:760px){.hero{min-height:86vh}}
 .hero-slider{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .hero-slider::-webkit-scrollbar{display:none}
-.hero-slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.hero-slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#0a0a0a}
+.hero-bg{display:none}
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:760px){
+  /* En pantallas anchas el video/fotos son mas verticales que el hero, asi
+     que "cover" los recortaba mucho (se perdia a Juli, las fotos se veian
+     gigantes). Se muestran completos (contain) con un fondo propio
+     desenfocado detras para que sigan llenando el ancho. */
+  .hero-bg{display:block;position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(32px) brightness(.5) saturate(1.15);transform:scale(1.15)}
+  .hero-media{object-fit:contain;background:#0a0a0a}
+}
 .hero-edges{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,transparent 16%,transparent 84%,rgba(0,0,0,.65) 100%)}
 .hero-dots{position:absolute;left:0;right:0;bottom:26px;z-index:2;display:flex;justify-content:center;gap:6px}
 @media(max-width:520px){.hero-dots{bottom:auto;top:280px}}
@@ -415,14 +424,27 @@ header.compact .ht span{font-size:8.5px!important}
 <div class="hero" id="inicio">
   <div class="hero-slider" id="heroSlider">
     <div class="hero-slide">
+      <div class="hero-bg" style="background-image:url('images/hero/hero-juli-poster.jpg')"></div>
       <video class="hero-media" autoplay muted loop playsinline poster="images/hero/hero-juli-poster.jpg">
         <source src="images/hero/hero-juli.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-skyy.jpg" alt="Skyy Infusions" loading="lazy"></div>
-    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-gordons-beefeater.jpg" alt="Gordon's y Beefeater" loading="lazy"></div>
-    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-baileys-sheridans-jager.jpg" alt="Baileys, Sheridan's y Jagermeister" loading="lazy"></div>
-    <div class="hero-slide"><img class="hero-media" src="images/hero/hero-malibu-campari-fernet.jpg" alt="Malibu, Campari, Fernet, Aperol y Buhero Negro" loading="lazy"></div>
+    <div class="hero-slide">
+      <div class="hero-bg" style="background-image:url('images/hero/hero-skyy.jpg')"></div>
+      <img class="hero-media" src="images/hero/hero-skyy.jpg" alt="Skyy Infusions" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <div class="hero-bg" style="background-image:url('images/hero/hero-gordons-beefeater.jpg')"></div>
+      <img class="hero-media" src="images/hero/hero-gordons-beefeater.jpg" alt="Gordon's y Beefeater" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <div class="hero-bg" style="background-image:url('images/hero/hero-baileys-sheridans-jager.jpg')"></div>
+      <img class="hero-media" src="images/hero/hero-baileys-sheridans-jager.jpg" alt="Baileys, Sheridan's y Jagermeister" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <div class="hero-bg" style="background-image:url('images/hero/hero-malibu-campari-fernet.jpg')"></div>
+      <img class="hero-media" src="images/hero/hero-malibu-campari-fernet.jpg" alt="Malibu, Campari, Fernet, Aperol y Buhero Negro" loading="lazy">
+    </div>
   </div>
   <div class="hero-edges"></div>
   <div class="hero-dots" id="heroDots"></div>
