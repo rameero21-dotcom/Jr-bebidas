@@ -264,18 +264,7 @@ button:active{transform:scale(.94)}
 .po.on .po-dot{border-color:var(--rojo)}
 .po.on .po-dot::after{content:"";position:absolute;inset:3px;background:var(--rojo);border-radius:50%}
 #dirWrap{margin-top:14px}
-.mp-box{display:none;background:#f3faff;border-radius:10px;padding:16px;margin-top:4px}
-.mp-box.show{display:block}
-.mp-label{font-family:"PT Sans",sans-serif;font-size:10.5px;color:#009EE3;letter-spacing:1px;font-weight:800;margin-bottom:5px}
-.mp-aliasrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
-.mp-alias{font-family:"Domine",serif;font-size:19px;font-weight:700;color:var(--negro);letter-spacing:0}
-.mp-copy{background:#009EE3;color:#fff;border:none;padding:7px 15px;border-radius:7px;font-family:"PT Sans",sans-serif;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
-.mp-copy.copied{background:#166534;color:#fff}
 .mp-nota{font-size:10.5px;color:#666;margin-top:0;line-height:1.5}
-.confirm-box{display:none;align-items:center;gap:10px;margin-top:12px}
-.confirm-box.show{display:flex}
-.confirm-box input[type=checkbox]{width:19px;height:19px;accent-color:var(--rojo);flex-shrink:0}
-.confirm-box label{font-size:12.5px;color:#444;line-height:1.4}
 .fbottom{margin-top:6px;padding-top:18px;border-top:2px solid var(--negro)}
 .tdto{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:12.5px;font-weight:700;color:#1a9e52}
 .tbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
@@ -636,18 +625,7 @@ header.compact .ht span{font-size:8.5px!important}
               <div class="po-dot"></div>
             </label>
           </div>
-          <div class="mp-box" id="mpBox">
-            <div class="mp-label">TRANSFERI A ESTE ALIAS</div>
-            <div class="mp-aliasrow">
-              <span class="mp-alias" id="mpAlias">jrbebidas.</span>
-              <button class="mp-copy" id="mpCopyBtn" onclick="copiarAlias()">Copiar</button>
-            </div>
-            <div class="mp-nota">Abri Mercado Pago, transferi el total del pedido, y despues confirma abajo para enviar el pedido por WhatsApp.</div>
-          </div>
-          <div class="confirm-box" id="confirmBox">
-            <input type="checkbox" id="chkTransferido" onchange="toggleEnviarBtn()">
-            <label for="chkTransferido">Ya hice la transferencia y quiero enviar el pedido</label>
-          </div>
+          <div class="mp-nota" id="transfNota" style="display:none">El total final (con el envío incluido) te lo confirmamos por WhatsApp antes de transferir.</div>
         </div>
       </div>
 
@@ -1245,7 +1223,6 @@ function agregarSugerido(id){
 
 /* ---------- CARRITO / CHECKOUT ---------- */
 function selEntrega(t){
-  if (t !== entrega) document.getElementById("chkTransferido").checked = false;
   entrega = t;
   document.getElementById("pd").classList.toggle("on", t === "domicilio");
   document.getElementById("pr").classList.toggle("on", t === "retiro");
@@ -1264,48 +1241,16 @@ function selPago(t) {
   pago = t;
   document.getElementById("pt").classList.toggle("on", t === "transferencia");
   document.getElementById("pe").classList.toggle("on", t === "efectivo");
-  var mpBox = document.getElementById("mpBox");
-  var confirmBox = document.getElementById("confirmBox");
-  var chk = document.getElementById("chkTransferido");
-  if (t === "transferencia") {
-    mpBox.classList.add("show");
-    confirmBox.classList.add("show");
-  } else {
-    mpBox.classList.remove("show");
-    confirmBox.classList.remove("show");
-    chk.checked = false;
-  }
-  toggleEnviarBtn();
+  document.getElementById("transfNota").style.display = t === "transferencia" ? "block" : "none";
   renderCarrito();
   actuBadge();
-}
-
-function copiarAlias() {
-  var alias = "jrbebidas.";
-  navigator.clipboard.writeText(alias).then(function() {
-    var btn = document.getElementById("mpCopyBtn");
-    btn.textContent = "Copiado!";
-    btn.classList.add("copied");
-    setTimeout(function() {
-      btn.textContent = "Copiar alias";
-      btn.classList.remove("copied");
-    }, 2000);
-  }).catch(function() {
-    prompt("Copiá el alias:", alias);
-  });
 }
 
 function toggleEnviarBtn() {
   var btn = document.querySelector(".sbtn");
   if (!btn) return;
-  if (pago === "transferencia") {
-    var chk = document.getElementById("chkTransferido");
-    btn.disabled = !chk.checked;
-    btn.textContent = chk.checked ? "ENVIAR PEDIDO POR WHATSAPP" : "CONFIRMA LA TRANSFERENCIA PRIMERO";
-  } else {
-    btn.disabled = false;
-    btn.textContent = "ENVIAR PEDIDO POR WHATSAPP";
-  }
+  btn.disabled = false;
+  btn.textContent = "ENVIAR PEDIDO POR WHATSAPP";
 }
 
 function precioUnit(k){
@@ -1408,16 +1353,12 @@ function enviarPedido() {
   var items = [];
   for (var k in carrito) { if (carrito[k].qty > 0) items.push({key:k, it:carrito[k]}); }
   if (!items.length) { alert("El pedido está vacío."); return; }
-  if (pago === "transferencia") {
-    var chk = document.getElementById("chkTransferido");
-    if (!chk.checked) { alert("Confirmá que ya hiciste la transferencia antes de enviar el pedido."); return; }
-  }
   var msg = "Nuevo Pedido JR Bebidas Dark Store\n\n";
   msg += "Cliente: " + n + "\n";
   msg += entrega === "domicilio" ? ("Entrega: Envío a domicilio\nDirección: " + d + "\n") : "Entrega: Retiro en local\n";
   msg += "Tel: " + t + "\n";
   if (pago === "transferencia") {
-    msg += "Pago: Transferencia ABONADA a alias jrbebidas.\n\n";
+    msg += "Pago: Transferencia (a coordinar el total final con el envío)\n\n";
   } else {
     msg += "Pago: Efectivo (se paga al recibir)\n\n";
   }
@@ -1434,7 +1375,7 @@ function enviarPedido() {
     msg += "\nSubtotal: " + fmt(sub);
     msg += "\nDescuento 5% por retiro en local: -" + fmt(sub - tot);
   }
-  msg += "\nTOTAL: " + fmt(tot);
+  msg += "\nTOTAL: " + fmt(tot) + (entrega === "domicilio" ? " (no incluye el envío)" : "");
   if (origenPedido) msg += "\n\nRef: " + origenPedido;
   medir("Lead", {value:tot, currency:"ARS", content_category:entrega});
   window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
