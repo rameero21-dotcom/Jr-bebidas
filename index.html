@@ -266,7 +266,6 @@ button:active{transform:scale(.94)}
 #dirWrap{margin-top:14px}
 .mp-nota{font-size:10.5px;color:#666;margin-top:0;line-height:1.5}
 .fbottom{margin-top:6px;padding-top:18px;border-top:2px solid var(--negro)}
-.tdto{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:12.5px;font-weight:700;color:#1a9e52}
 .tbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .tlbl{font-family:"PT Sans",sans-serif;font-size:13px;font-weight:800;color:#888;letter-spacing:.5px}
 .tval{font-family:"Domine",serif;font-size:27px;font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
@@ -392,7 +391,7 @@ header.compact .ht span{font-size:8.5px!important}
 <body>
 
 
-<div class="topbanner">ENVIOS EN EL DIA &middot; LA PLATA &middot; 24HS &middot; 5% OFF RETIRANDO EN EL LOCAL</div>
+<div class="topbanner">ENVIOS EN EL DIA &middot; LA PLATA &middot; 24HS &middot; RETIRO EN EL LOCAL</div>
 
 <header>
   <button class="hd-ico hd-l" onclick="toggleMenu()" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -498,9 +497,9 @@ header.compact .ht span{font-size:8.5px!important}
         <div class="info-ghost">01</div>
         <div class="info-card-content">
           <div class="info-line"></div>
-          <div class="tagline">5% OFF</div>
+          <div class="tagline">SIN CARGO</div>
           <h5>RETIRAS POR EL LOCAL</h5>
-          <p>Ten&eacute;s 5% de descuento sobre el total. Coordinamos por WhatsApp d&oacute;nde y cu&aacute;ndo pasar a buscarlo en La Plata.</p>
+          <p>Coordinamos por WhatsApp d&oacute;nde y cu&aacute;ndo pasar a buscarlo en La Plata.</p>
         </div>
       </div>
       <div class="info-card reveal">
@@ -589,7 +588,7 @@ header.compact .ht span{font-size:8.5px!important}
             </label>
             <label class="po" id="pr" onclick="selEntrega('retiro')">
               <input type="radio" name="entrega">
-              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9.5 20v-6h5v6"></path></svg><div class="pn">Retiro en local &middot; 5% OFF</div></div>
+              <div class="po-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9.5 20v-6h5v6"></path></svg><div class="pn">Retiro en local</div></div>
               <div class="po-dot"></div>
             </label>
           </div>
@@ -630,10 +629,6 @@ header.compact .ht span{font-size:8.5px!important}
       </div>
 
       <div class="fbottom">
-        <div class="tdto" id="tdto" style="display:none">
-          <span>Descuento 5% por retiro en local</span>
-          <span id="tdtoval">-$0</span>
-        </div>
         <div class="tbar">
           <span class="tlbl">TOTAL</span>
           <span class="tval" id="tv">$0</span>
@@ -649,7 +644,6 @@ var WA = "5492212008319";
 var carrito = {};
 var pago = "transferencia";
 var entrega = "domicilio";
-var DTO_RETIRO = 0.05; // 5% de descuento retirando en el local
 
 /* ---------- MEDICION ---------- */
 // Pixel "JR BEBIDAS" de la cuenta publicitaria. Vacio = pixel apagado.
@@ -1272,8 +1266,7 @@ function calcSubtotal() {
   return t;
 }
 function calcTotal() {
-  var sub = calcSubtotal();
-  return entrega === "retiro" ? Math.round(sub * (1 - DTO_RETIRO)) : sub;
+  return calcSubtotal();
 }
 
 function renderCarrito() {
@@ -1308,15 +1301,7 @@ function renderCarrito() {
   }
   cc.innerHTML = html;
   frm.style.display = "block";
-  var sub = calcSubtotal();
   var tot = calcTotal();
-  var tdto = document.getElementById("tdto");
-  if (entrega === "retiro") {
-    tdto.style.display = "flex";
-    document.getElementById("tdtoval").textContent = "-" + fmt(sub - tot);
-  } else {
-    tdto.style.display = "none";
-  }
   document.getElementById("tv").textContent = fmt(tot);
   toggleEnviarBtn();
 }
@@ -1370,12 +1355,7 @@ function enviarPedido() {
     var unit = pago === "transferencia" && pr ? pr.pe : it.p;
     msg += "- " + it.n + " x" + it.qty + " = " + fmt(unit * it.qty) + "\n";
   }
-  var sub = calcSubtotal();
   var tot = calcTotal();
-  if (entrega === "retiro") {
-    msg += "\nSubtotal: " + fmt(sub);
-    msg += "\nDescuento 5% por retiro en local: -" + fmt(sub - tot);
-  }
   msg += "\nTOTAL: " + fmt(tot) + (entrega === "domicilio" ? " (no incluye el envío)" : "");
   if (origenPedido) msg += "\n\nRef: " + origenPedido;
   medir("Lead", {value:tot, currency:"ARS", content_category:entrega});
