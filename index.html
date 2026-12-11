@@ -647,11 +647,12 @@ var pago = "transferencia";
 var entrega = "domicilio";
 
 /* ---------- HORARIO DIA/NOCHE ----------
-   De 6 a 20hs (horario de local): precios con margen del 20%, retiro
-   gratis o envio +$3.000. De 20 a 6hs del dia siguiente (delivery
-   nocturno): precios con margen del 30%, solo envio a domicilio
-   (+$3.000, igual que de dia) y solo pago por transferencia. Se
-   calcula una sola vez al cargar la pagina. */
+   De 6 a 20hs (horario de local): precio normal, retiro gratis o
+   envio +$3.000. De 20 a 6hs del dia siguiente (delivery nocturno):
+   precio de dia + 10% de recargo (campo "pn" de cada producto, ya
+   calculado), solo envio a domicilio (+$3.000, igual que de dia) y
+   solo pago por transferencia. Se calcula una sola vez al cargar la
+   pagina. */
 function calcularEsNoche() {
   var h = new Date().getHours();
   return h >= 20 || h < 6;
@@ -726,115 +727,115 @@ const ordenCat=["promos","cerveza","aperitivos","whisky","blancas","vino","espum
 
 const prods=[
 // OFERTAS
-{id:"pr3",cat:"promos",n:"Promo Fernet Branca 1lt",d:"Branca 1lt + 2 Cocas 2,5lt",p:34000,pe:34000,pn:36800,tag:"promo",img:"images/productos/pr3-promo-fernet-branca-1l.jpg"},
-{id:"pr4",cat:"promos",n:"Promo Fernet Branca 750",d:"Branca 750ml + 2 Cocas 2,5lt",p:28000,pe:28000,pn:30400,tag:"promo",img:"images/productos/pr4-promo-fernet-branca-750-sinhielo.jpg"},
-{id:"pr20",cat:"promos",n:"Promo Fernet Branca 450",d:"Branca 450ml + 1 Coca 2,5lt",p:19600,pe:19600,pn:21200,tag:"promo",img:"images/productos/pr20-promo-fernet-branca-450.jpg"},
-{id:"pr5",cat:"promos",n:"Promo Smirnoff",d:"Smirnoff + 2 jugos Baggio 1lt",p:11700,pe:11700,pn:12700,tag:"promo",img:"images/productos/pr5-promo-smirloo.jpg"},
-{id:"pr6",cat:"promos",n:"Promo Speed",d:"Smirnoff + 4 Speed 250ml",p:13800,pe:13800,pn:14900,tag:"promo",img:"images/productos/pr6-promo-speed.jpg"},
-{id:"pr16",cat:"promos",n:"Promo Smirnoff Saborizado",d:"Smirnoff saborizado + 2 jugos Baggio 1lt",p:13500,pe:13500,pn:14600,tag:"promo",img:"images/productos/pr16-promo-smirnoff-saborizado.jpg"},
-{id:"pr17",cat:"promos",n:"Promo Smirnoff Saborizado Speed",d:"Smirnoff saborizado + 4 Speed 250ml",p:15600,pe:15600,pn:16900,tag:"promo",img:"images/productos/pr17-promo-smirnoff-saborizado-speed.jpg"},
-{id:"pr7",cat:"promos",n:"Promo Sky",d:"Sky regular + 4 Speed 250ml",p:16000,pe:16000,pn:17300,tag:"promo",img:"images/productos/pr7-promo-sky.jpg"},
-{id:"pr8",cat:"promos",n:"Promo Sky Sab",d:"Sky Saborizado + 4 Speed 250ml",p:19100,pe:19100,pn:20700,tag:"promo",img:"images/productos/pr8-promo-sky-sab.jpg"},
-{id:"pr9",cat:"promos",n:"Promo Red Label 750",d:"Red Label 750 + 4 Speed 250ml",p:35700,pe:35700,pn:38700,tag:"promo",img:"images/productos/pr9-promo-red-label-750.jpg"},
-{id:"pr11",cat:"promos",n:"Promo Spritz",d:"Aperol + Chandon + jugo 1lt + tonica Paso de los Toros 1,5lt",p:35000,pe:35000,pn:37900,tag:"promo",img:"images/productos/pr11-promo-spritz.jpg"},
-{id:"pr12",cat:"promos",n:"Promo Chandon",d:"Chandon + 4 Speed 250ml",p:24000,pe:24000,pn:26000,tag:"promo",img:"images/productos/pr12-promo-chandoski.jpg"},
-{id:"pr13",cat:"promos",n:"Promo Jagger",d:"Jagermeister + 4 Monster",p:43300,pe:43300,pn:46900,tag:"promo",img:"images/productos/pr13-promo-jaggerboom.jpg"},
-{id:"pr14",cat:"promos",n:"Promo Gin Tonic",d:"Merle + 2 tonicas Paso de los Toros 1,5lt",p:17600,pe:17600,pn:19000,tag:"promo",img:"images/productos/pr14-promo-gin-tonic.jpg"},
-{id:"pr18",cat:"promos",n:"Promo Beefeater",d:"Beefeater Clasico 700ml + 2 tonicas Paso de los Toros 1,5L",p:26900,pe:26900,pn:29100,tag:"promo",img:"images/productos/pr18-promo-beefeater.jpg"},
-{id:"pr15",cat:"promos",n:"Promo Malibu",d:"Malibu + 1 Coca 2,5lt o 2 jugos 1lt",p:20300,pe:20300,pn:22000,tag:"promo",img:"images/productos/pr15-promo-malibu.jpg"},
-{id:"pr19",cat:"promos",n:"Promo Malibu Baggio",d:"Malibu + 2 Baggio Naranja 1L",p:19500,pe:19500,pn:21100,tag:"promo",img:"images/productos/pr19-promo-malibu-baggio.jpg"},
+{id:"pr3",cat:"promos",n:"Promo Fernet Branca 1lt",d:"Branca 1lt + 2 Cocas 2,5lt",p:34000,pe:34000,pn:37400,tag:"promo",img:"images/productos/pr3-promo-fernet-branca-1l.jpg"},
+{id:"pr4",cat:"promos",n:"Promo Fernet Branca 750",d:"Branca 750ml + 2 Cocas 2,5lt",p:28000,pe:28000,pn:30800,tag:"promo",img:"images/productos/pr4-promo-fernet-branca-750-sinhielo.jpg"},
+{id:"pr20",cat:"promos",n:"Promo Fernet Branca 450",d:"Branca 450ml + 1 Coca 2,5lt",p:19600,pe:19600,pn:21600,tag:"promo",img:"images/productos/pr20-promo-fernet-branca-450.jpg"},
+{id:"pr5",cat:"promos",n:"Promo Smirnoff",d:"Smirnoff + 2 jugos Baggio 1lt",p:11700,pe:11700,pn:12900,tag:"promo",img:"images/productos/pr5-promo-smirloo.jpg"},
+{id:"pr6",cat:"promos",n:"Promo Speed",d:"Smirnoff + 4 Speed 250ml",p:13800,pe:13800,pn:15200,tag:"promo",img:"images/productos/pr6-promo-speed.jpg"},
+{id:"pr16",cat:"promos",n:"Promo Smirnoff Saborizado",d:"Smirnoff saborizado + 2 jugos Baggio 1lt",p:13500,pe:13500,pn:14900,tag:"promo",img:"images/productos/pr16-promo-smirnoff-saborizado.jpg"},
+{id:"pr17",cat:"promos",n:"Promo Smirnoff Saborizado Speed",d:"Smirnoff saborizado + 4 Speed 250ml",p:15600,pe:15600,pn:17200,tag:"promo",img:"images/productos/pr17-promo-smirnoff-saborizado-speed.jpg"},
+{id:"pr7",cat:"promos",n:"Promo Sky",d:"Sky regular + 4 Speed 250ml",p:16000,pe:16000,pn:17600,tag:"promo",img:"images/productos/pr7-promo-sky.jpg"},
+{id:"pr8",cat:"promos",n:"Promo Sky Sab",d:"Sky Saborizado + 4 Speed 250ml",p:19100,pe:19100,pn:21000,tag:"promo",img:"images/productos/pr8-promo-sky-sab.jpg"},
+{id:"pr9",cat:"promos",n:"Promo Red Label 750",d:"Red Label 750 + 4 Speed 250ml",p:35700,pe:35700,pn:39300,tag:"promo",img:"images/productos/pr9-promo-red-label-750.jpg"},
+{id:"pr11",cat:"promos",n:"Promo Spritz",d:"Aperol + Chandon + jugo 1lt + tonica Paso de los Toros 1,5lt",p:35000,pe:35000,pn:38500,tag:"promo",img:"images/productos/pr11-promo-spritz.jpg"},
+{id:"pr12",cat:"promos",n:"Promo Chandon",d:"Chandon + 4 Speed 250ml",p:24000,pe:24000,pn:26400,tag:"promo",img:"images/productos/pr12-promo-chandoski.jpg"},
+{id:"pr13",cat:"promos",n:"Promo Jagger",d:"Jagermeister + 4 Monster",p:43300,pe:43300,pn:47600,tag:"promo",img:"images/productos/pr13-promo-jaggerboom.jpg"},
+{id:"pr14",cat:"promos",n:"Promo Gin Tonic",d:"Merle + 2 tonicas Paso de los Toros 1,5lt",p:17600,pe:17600,pn:19400,tag:"promo",img:"images/productos/pr14-promo-gin-tonic.jpg"},
+{id:"pr18",cat:"promos",n:"Promo Beefeater",d:"Beefeater Clasico 700ml + 2 tonicas Paso de los Toros 1,5L",p:26900,pe:26900,pn:29600,tag:"promo",img:"images/productos/pr18-promo-beefeater.jpg"},
+{id:"pr15",cat:"promos",n:"Promo Malibu",d:"Malibu + 1 Coca 2,5lt o 2 jugos 1lt",p:20300,pe:20300,pn:22300,tag:"promo",img:"images/productos/pr15-promo-malibu.jpg"},
+{id:"pr19",cat:"promos",n:"Promo Malibu Baggio",d:"Malibu + 2 Baggio Naranja 1L",p:19500,pe:19500,pn:21400,tag:"promo",img:"images/productos/pr19-promo-malibu-baggio.jpg"},
 // CERVEZAS
-{id:"c2",cat:"cerveza",n:"Schneider x6 473ml",d:null,p:9900,pe:9900,pn:10700,tag:"promo",img:"images/productos/c2-schneider-x6.jpg"},
-{id:"c3",cat:"cerveza",n:"Amstel x6 473ml",d:null,p:9600,pe:9600,pn:10400,tag:"promo",img:"images/productos/c3-amstel-x6.jpg"},
-{id:"c4",cat:"cerveza",n:"Brahma x6 473ml",d:null,p:11800,pe:11800,pn:12800,tag:"promo",img:"images/productos/c4-brahma-x6.jpg"},
-{id:"c5",cat:"cerveza",n:"Imperial Golden x6 473ml",d:null,p:11200,pe:11200,pn:12200,tag:null,img:"images/productos/c5-imperial-x6.jpg"},
-{id:"c6",cat:"cerveza",n:"Imperial APA x6",d:null,p:12900,pe:12900,pn:14000,tag:null,img:"images/productos/c6-imperial-apa-x6.jpg"},
-{id:"c7",cat:"cerveza",n:"Andes Roja x6",d:null,p:12900,pe:12900,pn:14000,tag:null,img:"images/productos/c14-andes-roja-x6.jpg"},
-{id:"c8",cat:"cerveza",n:"Andes rubia x6",d:null,p:12300,pe:12300,pn:13300,tag:null,img:"images/productos/c8-andes-rubia-x6.jpg"},
-{id:"c9",cat:"cerveza",n:"Heineken x6 473ml",d:null,p:16200,pe:16200,pn:17600,tag:null,img:"images/productos/c9-heineken-x6.jpg"},
-{id:"c10",cat:"cerveza",n:"Grolsch x6 473ml",d:null,p:10800,pe:10800,pn:11700,tag:null,img:"images/productos/c10-grolsch-x6.jpg"},
-{id:"c12",cat:"cerveza",n:"Corona Lata 473ml x6",d:null,p:15800,pe:15800,pn:17100,tag:null,img:"images/productos/c12-corona-lata-x6.jpg"},
-{id:"c13",cat:"cerveza",n:"1890 x6 473ml",d:null,p:8100,pe:8100,pn:8800,tag:"super",img:"images/productos/c13-1890-x6.jpg"},
+{id:"c2",cat:"cerveza",n:"Schneider x6 473ml",d:null,p:9900,pe:9900,pn:10900,tag:"promo",img:"images/productos/c2-schneider-x6.jpg"},
+{id:"c3",cat:"cerveza",n:"Amstel x6 473ml",d:null,p:9600,pe:9600,pn:10600,tag:"promo",img:"images/productos/c3-amstel-x6.jpg"},
+{id:"c4",cat:"cerveza",n:"Brahma x6 473ml",d:null,p:11800,pe:11800,pn:13000,tag:"promo",img:"images/productos/c4-brahma-x6.jpg"},
+{id:"c5",cat:"cerveza",n:"Imperial Golden x6 473ml",d:null,p:11200,pe:11200,pn:12300,tag:null,img:"images/productos/c5-imperial-x6.jpg"},
+{id:"c6",cat:"cerveza",n:"Imperial APA x6",d:null,p:12900,pe:12900,pn:14200,tag:null,img:"images/productos/c6-imperial-apa-x6.jpg"},
+{id:"c7",cat:"cerveza",n:"Andes Roja x6",d:null,p:12900,pe:12900,pn:14200,tag:null,img:"images/productos/c14-andes-roja-x6.jpg"},
+{id:"c8",cat:"cerveza",n:"Andes rubia x6",d:null,p:12300,pe:12300,pn:13500,tag:null,img:"images/productos/c8-andes-rubia-x6.jpg"},
+{id:"c9",cat:"cerveza",n:"Heineken x6 473ml",d:null,p:16200,pe:16200,pn:17800,tag:null,img:"images/productos/c9-heineken-x6.jpg"},
+{id:"c10",cat:"cerveza",n:"Grolsch x6 473ml",d:null,p:10800,pe:10800,pn:11900,tag:null,img:"images/productos/c10-grolsch-x6.jpg"},
+{id:"c12",cat:"cerveza",n:"Corona Lata 473ml x6",d:null,p:15800,pe:15800,pn:17400,tag:null,img:"images/productos/c12-corona-lata-x6.jpg"},
+{id:"c13",cat:"cerveza",n:"1890 x6 473ml",d:null,p:8100,pe:8100,pn:8900,tag:"super",img:"images/productos/c13-1890-x6.jpg"},
 // APERITIVOS
-{id:"ap1",cat:"aperitivos",n:"Fernet Branca 1lt",d:null,p:24500,pe:24500,pn:26500,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
-{id:"ap2",cat:"aperitivos",n:"Fernet Branca 750ml",d:null,p:18500,pe:18500,pn:20100,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
-{id:"ap3",cat:"aperitivos",n:"Fernet Branca 450ml",d:null,p:14900,pe:14900,pn:16100,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
-{id:"ap4",cat:"aperitivos",n:"Campari 1lt",d:null,p:14400,pe:14400,pn:15600,tag:null,img:"images/productos/ap4-campari.jpg"},
-{id:"ap5",cat:"aperitivos",n:"Cinzano Rosso y Bianco",d:null,p:9100,pe:9100,pn:9800,tag:null,img:"images/productos/ap5-cinzano.jpg"},
-{id:"ap6",cat:"aperitivos",n:"Gancia 950ml",d:null,p:7600,pe:7600,pn:8200,tag:null,img:"images/productos/ap6-gancia.jpg"},
-{id:"ap7",cat:"aperitivos",n:"Cynar",d:null,p:10600,pe:10600,pn:11500,tag:null,img:"images/productos/ap7-cynar.jpg"},
-{id:"ap8",cat:"aperitivos",n:"Aperol 750ml",d:null,p:14400,pe:14400,pn:15600,tag:null,img:"images/productos/ap8-aperol.jpg"},
-{id:"ap9",cat:"aperitivos",n:"Jagermeister 700ml",d:null,p:31800,pe:31800,pn:34400,tag:null,img:"images/productos/ap9-jagermeister.jpg"},
-{id:"ap10",cat:"aperitivos",n:"Amargo Obrero",d:null,p:6000,pe:6000,pn:6500,tag:null,img:"images/productos/ap10-amargo-obrero.jpg"},
-{id:"ap12",cat:"aperitivos",n:"Martini Rosso",d:null,p:6100,pe:6100,pn:6600,tag:null,img:"images/productos/ap12-martini-rosso.jpg"},
-{id:"ap13",cat:"aperitivos",n:"Carpano Rosso",d:null,p:7200,pe:7200,pn:7800,tag:null,img:"images/productos/ap13-carpano-rosso.jpg"},
+{id:"ap1",cat:"aperitivos",n:"Fernet Branca 1lt",d:null,p:24500,pe:24500,pn:27000,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
+{id:"ap2",cat:"aperitivos",n:"Fernet Branca 750ml",d:null,p:18500,pe:18500,pn:20400,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
+{id:"ap3",cat:"aperitivos",n:"Fernet Branca 450ml",d:null,p:14900,pe:14900,pn:16400,tag:null,img:"images/productos/ap2-fernet-branca-750.jpg"},
+{id:"ap4",cat:"aperitivos",n:"Campari 1lt",d:null,p:14400,pe:14400,pn:15800,tag:null,img:"images/productos/ap4-campari.jpg"},
+{id:"ap5",cat:"aperitivos",n:"Cinzano Rosso y Bianco",d:null,p:9100,pe:9100,pn:10000,tag:null,img:"images/productos/ap5-cinzano.jpg"},
+{id:"ap6",cat:"aperitivos",n:"Gancia 950ml",d:null,p:7600,pe:7600,pn:8400,tag:null,img:"images/productos/ap6-gancia.jpg"},
+{id:"ap7",cat:"aperitivos",n:"Cynar",d:null,p:10600,pe:10600,pn:11700,tag:null,img:"images/productos/ap7-cynar.jpg"},
+{id:"ap8",cat:"aperitivos",n:"Aperol 750ml",d:null,p:14400,pe:14400,pn:15800,tag:null,img:"images/productos/ap8-aperol.jpg"},
+{id:"ap9",cat:"aperitivos",n:"Jagermeister 700ml",d:null,p:31800,pe:31800,pn:35000,tag:null,img:"images/productos/ap9-jagermeister.jpg"},
+{id:"ap10",cat:"aperitivos",n:"Amargo Obrero",d:null,p:6000,pe:6000,pn:6600,tag:null,img:"images/productos/ap10-amargo-obrero.jpg"},
+{id:"ap12",cat:"aperitivos",n:"Martini Rosso",d:null,p:6100,pe:6100,pn:6700,tag:null,img:"images/productos/ap12-martini-rosso.jpg"},
+{id:"ap13",cat:"aperitivos",n:"Carpano Rosso",d:null,p:7200,pe:7200,pn:7900,tag:null,img:"images/productos/ap13-carpano-rosso.jpg"},
 {id:"ap14",cat:"aperitivos",n:"Buhero Negro",d:null,p:7400,pe:7400,pn:8100,tag:null,img:"images/productos/ap14-buho-negro.jpg"},
 // WHISKIES Y LICORES
-{id:"w2",cat:"whisky",n:"Sheridans",d:null,p:52200,pe:52200,pn:56600,tag:null,img:"images/productos/w2-sheridans.jpg"},
-{id:"w3",cat:"whisky",n:"Baileys Original",d:null,p:31800,pe:31800,pn:34400,tag:null,img:"images/productos/w3-baileys-original.jpg"},
-{id:"w5",cat:"whisky",n:"Malibu",d:null,p:15600,pe:15600,pn:16900,tag:null,img:"images/productos/w5-malibu.jpg"},
-{id:"w6",cat:"whisky",n:"Ballantines 750ml",d:null,p:28800,pe:28800,pn:31200,tag:null,img:"images/productos/w6-ballantines-750.jpg"},
-{id:"w7",cat:"whisky",n:"Jameson 750ml",d:null,p:30800,pe:30800,pn:33400,tag:null,img:"images/productos/w7-jameson-750.jpg"},
-{id:"w13",cat:"whisky",n:"Johnnie Walker Red Label 750ml",d:null,p:29800,pe:29800,pn:32200,tag:null,img:"images/productos/w13-johnnie-walker-red-750.jpg"},
-{id:"w14",cat:"whisky",n:"Johnnie Walker Red Label 1L",d:null,p:48000,pe:48000,pn:52000,tag:null,img:"images/productos/w13-johnnie-walker-red-750.jpg"},
-{id:"w19",cat:"whisky",n:"Jack Daniels Honey",d:null,p:43800,pe:43800,pn:47400,tag:null,img:"images/productos/w19-jack-daniels-honey.jpg"},
+{id:"w2",cat:"whisky",n:"Sheridans",d:null,p:52200,pe:52200,pn:57400,tag:null,img:"images/productos/w2-sheridans.jpg"},
+{id:"w3",cat:"whisky",n:"Baileys Original",d:null,p:31800,pe:31800,pn:35000,tag:null,img:"images/productos/w3-baileys-original.jpg"},
+{id:"w5",cat:"whisky",n:"Malibu",d:null,p:15600,pe:15600,pn:17200,tag:null,img:"images/productos/w5-malibu.jpg"},
+{id:"w6",cat:"whisky",n:"Ballantines 750ml",d:null,p:28800,pe:28800,pn:31700,tag:null,img:"images/productos/w6-ballantines-750.jpg"},
+{id:"w7",cat:"whisky",n:"Jameson 750ml",d:null,p:30800,pe:30800,pn:33900,tag:null,img:"images/productos/w7-jameson-750.jpg"},
+{id:"w13",cat:"whisky",n:"Johnnie Walker Red Label 750ml",d:null,p:29800,pe:29800,pn:32800,tag:null,img:"images/productos/w13-johnnie-walker-red-750.jpg"},
+{id:"w14",cat:"whisky",n:"Johnnie Walker Red Label 1L",d:null,p:48000,pe:48000,pn:52800,tag:null,img:"images/productos/w13-johnnie-walker-red-750.jpg"},
+{id:"w19",cat:"whisky",n:"Jack Daniels Honey",d:null,p:43800,pe:43800,pn:48200,tag:null,img:"images/productos/w19-jack-daniels-honey.jpg"},
 // BEBIDAS BLANCAS
-{id:"bb1",cat:"blancas",n:"Smirnoff Regular",d:null,p:7800,pe:7800,pn:8400,tag:null,img:"images/productos/bb1-smirnoff-regular.jpg"},
-{id:"bb2",cat:"blancas",n:"Smirnoff Citric variedades",d:null,p:9600,pe:9600,pn:10400,tag:null,img:"images/productos/bb2-smirnoff-citric.jpg"},
-{id:"bb3",cat:"blancas",n:"Smirnoff Watermelon",d:null,p:9600,pe:9600,pn:10400,tag:null,img:"images/productos/bb3-smirnoff-watermelon.jpg"},
-{id:"bb6",cat:"blancas",n:"Smirnoff Green Apple",d:null,p:11900,pe:11900,pn:12900,tag:null,img:"images/productos/bb6-smirnoff-green-apple.jpg"},
-{id:"bb7",cat:"blancas",n:"Smirnoff Tropical Fruits",d:null,p:9000,pe:9000,pn:9700,tag:null,img:"images/productos/bb7-smirnoff-tropical.jpg"},
-{id:"bb4",cat:"blancas",n:"Smirnoff Raspberry",d:null,p:9000,pe:9000,pn:9700,tag:null,img:"images/productos/bb4-smirnoff-raspberry.jpg"},
-{id:"bb8",cat:"blancas",n:"Sky Regular",d:null,p:10000,pe:10000,pn:10800,tag:null,img:"images/productos/bb8-sky-regular.jpg"},
-{id:"bb10",cat:"blancas",n:"Sky Cosmic",d:null,p:13100,pe:13100,pn:14200,tag:null,img:"images/productos/bb10-sky-cosmic.jpg"},
-{id:"bb9",cat:"blancas",n:"Sky Anana",d:null,p:10400,pe:10400,pn:11200,tag:null,img:"images/productos/bb9-sky-saborizado.jpg"},
-{id:"bb28",cat:"blancas",n:"Sky Raspberry",d:null,p:13100,pe:13100,pn:14200,tag:null,img:"images/productos/bb28-sky-raspberry.jpg"},
-{id:"bb33",cat:"blancas",n:"Sky Apricot",d:null,p:13100,pe:13100,pn:14200,tag:null,img:"images/productos/bb33-sky-apricot.jpg"},
-{id:"bb34",cat:"blancas",n:"Sky Jungle",d:null,p:12400,pe:12400,pn:13400,tag:null,img:"images/productos/bb34-sky-jungle.jpg"},
-{id:"bb11",cat:"blancas",n:"Absolut Regular",d:null,p:21000,pe:21000,pn:22800,tag:null,img:"images/productos/bb11-absolut-regular.jpg"},
-{id:"bb35",cat:"blancas",n:"Absolut Raspberry",d:null,p:23400,pe:23400,pn:25400,tag:null,img:"images/productos/bb35-absolut-raspberry.jpg"},
-{id:"bb36",cat:"blancas",n:"Absolut Mango",d:null,p:23400,pe:23400,pn:25400,tag:null,img:"images/productos/bb36-absolut-mango.jpg"},
-{id:"bb16",cat:"blancas",n:"Beefeater Clasico 700ml",d:null,p:21600,pe:21600,pn:23400,tag:null,img:"images/productos/bb15-beefeater-clasico-1l.jpg"},
-{id:"bb37",cat:"blancas",n:"Beefeater Pink",d:null,p:26400,pe:26400,pn:28600,tag:null,img:"images/productos/bb37-beefeater-pink.jpg"},
-{id:"bb32",cat:"blancas",n:"Gordon's Original",d:null,p:13800,pe:13800,pn:15000,tag:null,img:"images/productos/bb32-gordons-original.jpg"},
-{id:"bb30",cat:"blancas",n:"Gordon's Pink",d:null,p:15600,pe:15600,pn:16900,tag:null,img:"images/productos/bb30-gordons-pink.jpg"},
-{id:"bb31",cat:"blancas",n:"Gordon's Passion Fruit",d:null,p:15600,pe:15600,pn:16900,tag:null,img:"images/productos/bb31-gordons-passionfruit.jpg"},
-{id:"bb23",cat:"blancas",n:"Merle",d:null,p:12300,pe:12300,pn:13300,tag:null,img:"images/productos/bb23-merle.jpg"},
+{id:"bb1",cat:"blancas",n:"Smirnoff Regular",d:null,p:7800,pe:7800,pn:8600,tag:null,img:"images/productos/bb1-smirnoff-regular.jpg"},
+{id:"bb2",cat:"blancas",n:"Smirnoff Citric variedades",d:null,p:9600,pe:9600,pn:10600,tag:null,img:"images/productos/bb2-smirnoff-citric.jpg"},
+{id:"bb3",cat:"blancas",n:"Smirnoff Watermelon",d:null,p:9600,pe:9600,pn:10600,tag:null,img:"images/productos/bb3-smirnoff-watermelon.jpg"},
+{id:"bb6",cat:"blancas",n:"Smirnoff Green Apple",d:null,p:11900,pe:11900,pn:13100,tag:null,img:"images/productos/bb6-smirnoff-green-apple.jpg"},
+{id:"bb7",cat:"blancas",n:"Smirnoff Tropical Fruits",d:null,p:9000,pe:9000,pn:9900,tag:null,img:"images/productos/bb7-smirnoff-tropical.jpg"},
+{id:"bb4",cat:"blancas",n:"Smirnoff Raspberry",d:null,p:9000,pe:9000,pn:9900,tag:null,img:"images/productos/bb4-smirnoff-raspberry.jpg"},
+{id:"bb8",cat:"blancas",n:"Sky Regular",d:null,p:10000,pe:10000,pn:11000,tag:null,img:"images/productos/bb8-sky-regular.jpg"},
+{id:"bb10",cat:"blancas",n:"Sky Cosmic",d:null,p:13100,pe:13100,pn:14400,tag:null,img:"images/productos/bb10-sky-cosmic.jpg"},
+{id:"bb9",cat:"blancas",n:"Sky Anana",d:null,p:10400,pe:10400,pn:11400,tag:null,img:"images/productos/bb9-sky-saborizado.jpg"},
+{id:"bb28",cat:"blancas",n:"Sky Raspberry",d:null,p:13100,pe:13100,pn:14400,tag:null,img:"images/productos/bb28-sky-raspberry.jpg"},
+{id:"bb33",cat:"blancas",n:"Sky Apricot",d:null,p:13100,pe:13100,pn:14400,tag:null,img:"images/productos/bb33-sky-apricot.jpg"},
+{id:"bb34",cat:"blancas",n:"Sky Jungle",d:null,p:12400,pe:12400,pn:13600,tag:null,img:"images/productos/bb34-sky-jungle.jpg"},
+{id:"bb11",cat:"blancas",n:"Absolut Regular",d:null,p:21000,pe:21000,pn:23100,tag:null,img:"images/productos/bb11-absolut-regular.jpg"},
+{id:"bb35",cat:"blancas",n:"Absolut Raspberry",d:null,p:23400,pe:23400,pn:25700,tag:null,img:"images/productos/bb35-absolut-raspberry.jpg"},
+{id:"bb36",cat:"blancas",n:"Absolut Mango",d:null,p:23400,pe:23400,pn:25700,tag:null,img:"images/productos/bb36-absolut-mango.jpg"},
+{id:"bb16",cat:"blancas",n:"Beefeater Clasico 700ml",d:null,p:21600,pe:21600,pn:23800,tag:null,img:"images/productos/bb15-beefeater-clasico-1l.jpg"},
+{id:"bb37",cat:"blancas",n:"Beefeater Pink",d:null,p:26400,pe:26400,pn:29000,tag:null,img:"images/productos/bb37-beefeater-pink.jpg"},
+{id:"bb32",cat:"blancas",n:"Gordon's Original",d:null,p:13800,pe:13800,pn:15200,tag:null,img:"images/productos/bb32-gordons-original.jpg"},
+{id:"bb30",cat:"blancas",n:"Gordon's Pink",d:null,p:15600,pe:15600,pn:17200,tag:null,img:"images/productos/bb30-gordons-pink.jpg"},
+{id:"bb31",cat:"blancas",n:"Gordon's Passion Fruit",d:null,p:15600,pe:15600,pn:17200,tag:null,img:"images/productos/bb31-gordons-passionfruit.jpg"},
+{id:"bb23",cat:"blancas",n:"Merle",d:null,p:12300,pe:12300,pn:13500,tag:null,img:"images/productos/bb23-merle.jpg"},
 // VINOS
 {id:"v2",cat:"vino",n:"Cosecha Tardia",d:null,p:4400,pe:4400,pn:4800,tag:null,img:"images/productos/v2-cosecha-tardia.jpg"},
-{id:"v4",cat:"vino",n:"Santa Julia Blanco Dulce",d:null,p:9200,pe:9200,pn:10000,tag:null,img:"images/productos/v4-santa-julia-blanco-dulce.jpg"},
-{id:"v9",cat:"vino",n:"Portillo Malbec",d:null,p:5100,pe:5100,pn:5500,tag:null,img:"images/productos/v9-portillo-malbec.jpg"},
-{id:"v11",cat:"vino",n:"Cordero Piel de Lobo",d:null,p:4600,pe:4600,pn:4900,tag:null,img:"images/productos/v11-cordero-piel-lobo.jpg"},
+{id:"v4",cat:"vino",n:"Santa Julia Blanco Dulce",d:null,p:9200,pe:9200,pn:10100,tag:null,img:"images/productos/v4-santa-julia-blanco-dulce.jpg"},
+{id:"v9",cat:"vino",n:"Portillo Malbec",d:null,p:5100,pe:5100,pn:5600,tag:null,img:"images/productos/v9-portillo-malbec.jpg"},
+{id:"v11",cat:"vino",n:"Cordero Piel de Lobo",d:null,p:4600,pe:4600,pn:5100,tag:null,img:"images/productos/v11-cordero-piel-lobo.jpg"},
 {id:"v16",cat:"vino",n:"Postales del Fin del Mundo",d:null,p:4100,pe:4100,pn:4500,tag:null,img:"images/productos/v16-postales.jpg"},
-{id:"v22",cat:"vino",n:"Alaris Blanco Dulce",d:null,p:4000,pe:4000,pn:4300,tag:null,img:"images/productos/v22-alaris-dulce.jpg"},
-{id:"v23",cat:"vino",n:"Alma Mora Blanco Dulce",d:null,p:7600,pe:7600,pn:8300,tag:null,img:"images/productos/v23-alma-mora-blanco-dulce.jpg"},
-{id:"v24",cat:"vino",n:"Alma Mora Malbec",d:null,p:6600,pe:6600,pn:7200,tag:null,img:"images/productos/v24-alma-mora-malbec.jpg"},
-{id:"v25",cat:"vino",n:"Finjamos Demencia Dulce Blanco",d:null,p:4400,pe:4400,pn:4700,tag:null,img:"images/productos/v25-finjamos-demencia-dulce.jpg"},
-{id:"v26",cat:"vino",n:"Finjamos Demencia Malbec",d:null,p:4400,pe:4400,pn:4700,tag:null,img:"images/productos/v26-finjamos-demencia-malbec.jpg"},
-{id:"v27",cat:"vino",n:"La Poderosa Cabernet Franc Merlot",d:null,p:5100,pe:5100,pn:5500,tag:null,img:"images/productos/v27-la-poderosa-cabernet-franc-merlot.jpg"},
-{id:"v28",cat:"vino",n:"Nicasia Red Blend",d:null,p:9000,pe:9000,pn:9800,tag:null,img:"images/productos/v28-nicasia-red-blend.jpg"},
-{id:"v29",cat:"vino",n:"La Linda Malbec",d:null,p:8800,pe:8800,pn:9500,tag:null,img:"images/productos/v29-la-linda-malbec.jpg"},
-{id:"v30",cat:"vino",n:"Cafayate Malbec",d:null,p:5800,pe:5800,pn:6300,tag:null,img:"images/productos/v30-cafayate-malbec.jpg"},
-{id:"v31",cat:"vino",n:"Finca Las Moras Cabernet",d:null,p:5100,pe:5100,pn:5500,tag:null,img:"images/productos/v31-finca-las-moras-cabernet.jpg"},
-{id:"v32",cat:"vino",n:"Fond de Cave Malbec",d:null,p:10500,pe:10500,pn:11400,tag:null,img:"images/productos/v32-fond-de-cave-malbec.jpg"},
-{id:"v33",cat:"vino",n:"DADA Chocolate",d:null,p:7100,pe:7100,pn:7700,tag:null,img:"images/productos/v33-dada-chocolate.jpg"},
-{id:"v34",cat:"vino",n:"Colón Frutos Rojos",d:null,p:10000,pe:10000,pn:10800,tag:null,img:"images/productos/v34-colon-frutos-rojos.jpg"},
+{id:"v22",cat:"vino",n:"Alaris Blanco Dulce",d:null,p:4000,pe:4000,pn:4400,tag:null,img:"images/productos/v22-alaris-dulce.jpg"},
+{id:"v23",cat:"vino",n:"Alma Mora Blanco Dulce",d:null,p:7600,pe:7600,pn:8400,tag:null,img:"images/productos/v23-alma-mora-blanco-dulce.jpg"},
+{id:"v24",cat:"vino",n:"Alma Mora Malbec",d:null,p:6600,pe:6600,pn:7300,tag:null,img:"images/productos/v24-alma-mora-malbec.jpg"},
+{id:"v25",cat:"vino",n:"Finjamos Demencia Dulce Blanco",d:null,p:4400,pe:4400,pn:4800,tag:null,img:"images/productos/v25-finjamos-demencia-dulce.jpg"},
+{id:"v26",cat:"vino",n:"Finjamos Demencia Malbec",d:null,p:4400,pe:4400,pn:4800,tag:null,img:"images/productos/v26-finjamos-demencia-malbec.jpg"},
+{id:"v27",cat:"vino",n:"La Poderosa Cabernet Franc Merlot",d:null,p:5100,pe:5100,pn:5600,tag:null,img:"images/productos/v27-la-poderosa-cabernet-franc-merlot.jpg"},
+{id:"v28",cat:"vino",n:"Nicasia Red Blend",d:null,p:9000,pe:9000,pn:9900,tag:null,img:"images/productos/v28-nicasia-red-blend.jpg"},
+{id:"v29",cat:"vino",n:"La Linda Malbec",d:null,p:8800,pe:8800,pn:9700,tag:null,img:"images/productos/v29-la-linda-malbec.jpg"},
+{id:"v30",cat:"vino",n:"Cafayate Malbec",d:null,p:5800,pe:5800,pn:6400,tag:null,img:"images/productos/v30-cafayate-malbec.jpg"},
+{id:"v31",cat:"vino",n:"Finca Las Moras Cabernet",d:null,p:5100,pe:5100,pn:5600,tag:null,img:"images/productos/v31-finca-las-moras-cabernet.jpg"},
+{id:"v32",cat:"vino",n:"Fond de Cave Malbec",d:null,p:10500,pe:10500,pn:11600,tag:null,img:"images/productos/v32-fond-de-cave-malbec.jpg"},
+{id:"v33",cat:"vino",n:"DADA Chocolate",d:null,p:7100,pe:7100,pn:7800,tag:null,img:"images/productos/v33-dada-chocolate.jpg"},
+{id:"v34",cat:"vino",n:"Colón Frutos Rojos",d:null,p:10000,pe:10000,pn:11000,tag:null,img:"images/productos/v34-colon-frutos-rojos.jpg"},
 // ESPUMANTES
-{id:"e1",cat:"espumantes",n:"Chandon Extra Brut",d:null,p:18000,pe:18000,pn:19500,tag:null,img:"images/productos/e1-chandon.jpg"},
-{id:"e4",cat:"espumantes",n:"Sidra 1888",d:null,p:9400,pe:9400,pn:10100,tag:null,img:"images/productos/e4-sidra-1888.jpg"},
+{id:"e1",cat:"espumantes",n:"Chandon Extra Brut",d:null,p:18000,pe:18000,pn:19800,tag:null,img:"images/productos/e1-chandon.jpg"},
+{id:"e4",cat:"espumantes",n:"Sidra 1888",d:null,p:9400,pe:9400,pn:10300,tag:null,img:"images/productos/e4-sidra-1888.jpg"},
 // SIN ALCOHOL
-{id:"s1",cat:"sinalcohol",n:"Speed 250ml",d:null,p:1500,pe:1500,pn:1600,tag:null,img:"images/productos/s1-speed-250.jpg"},
+{id:"s1",cat:"sinalcohol",n:"Speed 250ml",d:null,p:1500,pe:1500,pn:1700,tag:null,img:"images/productos/s1-speed-250.jpg"},
 {id:"s2",cat:"sinalcohol",n:"Speed 500ml",d:null,p:3300,pe:3300,pn:3600,tag:null,img:"images/productos/s2-speed-500.jpg"},
-{id:"s3",cat:"sinalcohol",n:"Monster Energy Original",d:null,p:2900,pe:2900,pn:3100,tag:null,img:"images/productos/s3-monster-energy.jpg"},
-{id:"s18",cat:"sinalcohol",n:"Monster Mango Loco",d:null,p:4500,pe:4500,pn:4800,tag:null,img:"images/productos/s18-monster-mango-loco.jpg"},
+{id:"s3",cat:"sinalcohol",n:"Monster Energy Original",d:null,p:2900,pe:2900,pn:3200,tag:null,img:"images/productos/s3-monster-energy.jpg"},
+{id:"s18",cat:"sinalcohol",n:"Monster Mango Loco",d:null,p:4500,pe:4500,pn:5000,tag:null,img:"images/productos/s18-monster-mango-loco.jpg"},
 {id:"s17",cat:"sinalcohol",n:"Red Bull Original 250ml",d:null,p:3400,pe:3400,pn:3700,tag:null,img:"images/productos/s17-redbull-original.jpg"},
-{id:"s4",cat:"sinalcohol",n:"Gaseosa Coca-Cola 2,5L",d:null,p:4700,pe:4700,pn:5100,tag:null,img:"images/productos/s4-gaseosa-cocacola.jpg"},
-{id:"s8",cat:"sinalcohol",n:"Sprite 2,25L",d:null,p:5600,pe:5600,pn:6100,tag:null,img:"images/productos/s8-sprite.jpg"},
+{id:"s4",cat:"sinalcohol",n:"Gaseosa Coca-Cola 2,5L",d:null,p:4700,pe:4700,pn:5200,tag:null,img:"images/productos/s4-gaseosa-cocacola.jpg"},
+{id:"s8",cat:"sinalcohol",n:"Sprite 2,25L",d:null,p:5600,pe:5600,pn:6200,tag:null,img:"images/productos/s8-sprite.jpg"},
 {id:"s20",cat:"sinalcohol",n:"Paso de los Toros Tonica 1,5L",d:null,p:2600,pe:2600,pn:2900,tag:null,img:"images/productos/s20-paso-toros-tonica.jpg"},
-{id:"s21",cat:"sinalcohol",n:"Paso de los Toros Pomelo 1,5L",d:null,p:4100,pe:4100,pn:4400,tag:null,img:"images/productos/s21-paso-toros-pomelo.jpg"},
+{id:"s21",cat:"sinalcohol",n:"Paso de los Toros Pomelo 1,5L",d:null,p:4100,pe:4100,pn:4500,tag:null,img:"images/productos/s21-paso-toros-pomelo.jpg"},
 {id:"s5",cat:"sinalcohol",n:"Baggio Multifruta 1L",d:null,p:1900,pe:1900,pn:2100,tag:null,img:"images/productos/s5-baggio.jpg"},
 {id:"s22",cat:"sinalcohol",n:"Baggio Naranja 1L",d:null,p:1900,pe:1900,pn:2100,tag:null,img:"images/productos/s22-baggio-naranja.jpg"},
-{id:"s6",cat:"sinalcohol",n:"Hielo bolsa 4kg",d:null,p:4000,pe:4000,pn:4300,tag:null,img:"images/productos/s6-hielo-bolsa.jpg"},
+{id:"s6",cat:"sinalcohol",n:"Hielo bolsa 4kg",d:null,p:4000,pe:4000,pn:4400,tag:null,img:"images/productos/s6-hielo-bolsa.jpg"},
 {id:"s23",cat:"sinalcohol",n:"Hielo bolsa 2kg",d:null,p:2600,pe:2600,pn:2900,tag:null,img:"images/productos/s6-hielo-bolsa.jpg"},
 ];
 
@@ -1277,7 +1278,7 @@ function aplicarModoHorario(){
     document.getElementById("pe").style.display = "none";
     entrega = "domicilio";
     pago = "transferencia";
-    nota.textContent = "Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
+    nota.textContent = "Precios con 10% de recargo nocturno. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
     if (transfNota) transfNota.textContent = "De noche el pedido se paga únicamente por transferencia.";
   } else {
     nota.textContent = "Retiro en el local sin cargo. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
@@ -1416,7 +1417,7 @@ function enviarPedido() {
 /* ---------- INIT ---------- */
 (function init(){
   document.querySelector(".topbanner").textContent = ESNOCHE
-    ? "DELIVERY NOCTURNO · ENVÍO $3.000 · SOLO TRANSFERENCIA"
+    ? "DELIVERY NOCTURNO · 10% RECARGO · ENVÍO $3.000 · SOLO TRANSFERENCIA"
     : "ENVIOS EN EL DIA · LA PLATA · RETIRO EN EL LOCAL O ENVÍO $3.000";
   aplicarModoHorario();
   setHero(0);
