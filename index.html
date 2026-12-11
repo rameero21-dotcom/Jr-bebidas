@@ -647,14 +647,14 @@ var pago = "transferencia";
 var entrega = "domicilio";
 
 /* ---------- HORARIO DIA/NOCHE ----------
-   De 13 a 20hs (horario de local): precios con margen del 20%, retiro
-   gratis o envio +$3.000. De 20 a 13hs del dia siguiente (delivery
+   De 6 a 20hs (horario de local): precios con margen del 20%, retiro
+   gratis o envio +$3.000. De 20 a 6hs del dia siguiente (delivery
    nocturno): precios con margen del 30% (el envio ya viene incluido),
    solo envio a domicilio y solo pago por transferencia. Se calcula una
    sola vez al cargar la pagina. */
 function calcularEsNoche() {
   var h = new Date().getHours();
-  return h >= 20 || h < 13;
+  return h >= 20 || h < 6;
 }
 var ESNOCHE = calcularEsNoche();
 var COSTO_ENVIO_DIA = 3000;
