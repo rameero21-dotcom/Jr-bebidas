@@ -649,9 +649,9 @@ var entrega = "domicilio";
 /* ---------- HORARIO DIA/NOCHE ----------
    De 6 a 20hs (horario de local): precios con margen del 20%, retiro
    gratis o envio +$3.000. De 20 a 6hs del dia siguiente (delivery
-   nocturno): precios con margen del 30% (el envio ya viene incluido),
-   solo envio a domicilio y solo pago por transferencia. Se calcula una
-   sola vez al cargar la pagina. */
+   nocturno): precios con margen del 30%, solo envio a domicilio
+   (+$3.000, igual que de dia) y solo pago por transferencia. Se
+   calcula una sola vez al cargar la pagina. */
 function calcularEsNoche() {
   var h = new Date().getHours();
   return h >= 20 || h < 6;
@@ -1277,7 +1277,7 @@ function aplicarModoHorario(){
     document.getElementById("pe").style.display = "none";
     entrega = "domicilio";
     pago = "transferencia";
-    nota.textContent = "Envío gratis dentro del casco urbano. Fuera del casco, te confirmamos el costo (+$3.000) por WhatsApp.";
+    nota.textContent = "Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
     if (transfNota) transfNota.textContent = "De noche el pedido se paga únicamente por transferencia.";
   } else {
     nota.textContent = "Retiro en el local sin cargo. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
@@ -1310,11 +1310,9 @@ function calcSubtotal() {
   }
   return t;
 }
-/* De dia, el envio a domicilio suma un costo fijo (el retiro es
-   gratis). De noche el envio ya viene incluido en el precio de los
-   productos, asi que no se suma nada mas aca. */
+/* El envio a domicilio suma un costo fijo, de dia o de noche (el
+   retiro en el local, solo disponible de dia, es gratis). */
 function costoEnvio() {
-  if (ESNOCHE) return 0;
   return entrega === "domicilio" ? COSTO_ENVIO_DIA : 0;
 }
 function calcTotal() {
@@ -1396,9 +1394,7 @@ function enviarPedido() {
   msg += entrega === "domicilio" ? ("Entrega: Envío a domicilio\nDirección: " + d + "\n") : "Entrega: Retiro en local\n";
   msg += "Tel: " + t + "\n";
   if (pago === "transferencia") {
-    msg += ESNOCHE
-      ? "Pago: Transferencia (envío gratis dentro del casco urbano; fuera del casco, $3.000 adicional a confirmar)\n\n"
-      : "Pago: Transferencia\n\n";
+    msg += "Pago: Transferencia\n\n";
   } else {
     msg += "Pago: Efectivo (se paga al recibir)\n\n";
   }
@@ -1410,7 +1406,7 @@ function enviarPedido() {
     msg += "- " + it.n + " x" + it.qty + " = " + fmt(unit * it.qty) + "\n";
   }
   var tot = calcTotal();
-  var notaTotal = !ESNOCHE && entrega === "domicilio" ? " (incluye envío " + fmt(COSTO_ENVIO_DIA) + ")" : "";
+  var notaTotal = entrega === "domicilio" ? " (incluye envío " + fmt(COSTO_ENVIO_DIA) + ")" : "";
   msg += "\nTOTAL: " + fmt(tot) + notaTotal;
   if (origenPedido) msg += "\n\nRef: " + origenPedido;
   medir("Lead", {value:tot, currency:"ARS", content_category:entrega});
@@ -1420,7 +1416,7 @@ function enviarPedido() {
 /* ---------- INIT ---------- */
 (function init(){
   document.querySelector(".topbanner").textContent = ESNOCHE
-    ? "DELIVERY NOCTURNO · ENVÍO GRATIS CASCO URBANO · SOLO TRANSFERENCIA"
+    ? "DELIVERY NOCTURNO · ENVÍO $3.000 · SOLO TRANSFERENCIA"
     : "ENVIOS EN EL DIA · LA PLATA · RETIRO EN EL LOCAL O ENVÍO $3.000";
   aplicarModoHorario();
   setHero(0);
