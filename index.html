@@ -646,18 +646,6 @@ var carrito = {};
 var pago = "transferencia";
 var entrega = "domicilio";
 
-/* ---------- HORARIO DIA/NOCHE ----------
-   De 6 a 20hs (horario de local): precio normal, retiro gratis o
-   envio +$3.000. De 20 a 6hs del dia siguiente (delivery nocturno):
-   precio de dia + 10% de recargo (campo "pn" de cada producto, ya
-   calculado), solo envio a domicilio (+$3.000, igual que de dia) y
-   solo pago por transferencia. Se calcula una sola vez al cargar la
-   pagina. */
-function calcularEsNoche() {
-  var h = new Date().getHours();
-  return h >= 20 || h < 6;
-}
-var ESNOCHE = calcularEsNoche();
 var COSTO_ENVIO_DIA = 3000;
 
 /* ---------- MEDICION ---------- */
@@ -1082,7 +1070,7 @@ function cardHtml(p){
       desc +
       varSel +
       '<div class="pprice-row">'+
-        '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
+        '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">efectivo o transferencia</span>'+
       '</div>'+
       '<div class="addrow">'+
         '<div class="stepwrap">'+
@@ -1200,7 +1188,7 @@ function abrirFicha(id){
     '<div class="pm-name">'+p.n+'</div>'+
     descHtml +
     '<div class="pprice-row">'+
-      '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
+      '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">efectivo o transferencia</span>'+
     '</div>'+
     '<button class="abtn" style="padding:12px" onclick="agregar(\''+id+'\');cerrarFicha()">+ Agregar al pedido</button>';
   document.getElementById("pmOv").classList.add("on");
@@ -1236,7 +1224,6 @@ function agregarSugerido(id){
 
 /* ---------- CARRITO / CHECKOUT ---------- */
 function selEntrega(t){
-  if (ESNOCHE && t === "retiro") return; // de noche no hay retiro
   entrega = t;
   document.getElementById("pd").classList.toggle("on", t === "domicilio");
   document.getElementById("pr").classList.toggle("on", t === "retiro");
@@ -1252,7 +1239,6 @@ function selEntrega(t){
 
 function selPago(t) {
   if (t === "transferencia" && entrega === "retiro") return;
-  if (ESNOCHE && t === "efectivo") return; // de noche solo pago digital
   pago = t;
   document.getElementById("pt").classList.toggle("on", t === "transferencia");
   document.getElementById("pe").classList.toggle("on", t === "efectivo");
@@ -1268,30 +1254,13 @@ function toggleEnviarBtn() {
   btn.textContent = "ENVIAR PEDIDO POR WHATSAPP";
 }
 
-/* Aplica las reglas de dia/noche a la UI de entrega y pago: de noche
-   se oculta el retiro en local y el pago en efectivo, y se fuerza
-   domicilio + transferencia. Se corre una sola vez al iniciar. */
 function aplicarModoHorario(){
   var nota = document.getElementById("entregaNota");
-  var transfNota = document.getElementById("transfNota");
-  if (ESNOCHE) {
-    document.getElementById("pr").style.display = "none";
-    document.getElementById("pe").style.display = "none";
-    entrega = "domicilio";
-    pago = "transferencia";
-    nota.textContent = "Precios con 10% de recargo nocturno. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
-    if (transfNota) transfNota.textContent = "De noche el pedido se paga únicamente por transferencia.";
-  } else {
-    nota.textContent = "Retiro en el local sin cargo. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
-  }
+  nota.textContent = "Retiro en el local sin cargo. Envío a domicilio: +" + fmt(COSTO_ENVIO_DIA) + ".";
 }
 
-/* Precio vigente de un producto segun el horario: de noche siempre el
-   precio de noche (pn), sin importar el metodo de pago (de noche solo
-   se paga por transferencia). De dia, el de siempre segun pago. */
 function precioVigente(pr){
   if (!pr) return 0;
-  if (ESNOCHE) return pr.pn;
   return pago === "transferencia" ? pr.pe : pr.p;
 }
 function precioUnit(k){
@@ -1416,9 +1385,7 @@ function enviarPedido() {
 
 /* ---------- INIT ---------- */
 (function init(){
-  document.querySelector(".topbanner").textContent = ESNOCHE
-    ? "DELIVERY NOCTURNO · 10% RECARGO · ENVÍO $3.000 · SOLO TRANSFERENCIA"
-    : "ENVIOS EN EL DIA · LA PLATA · RETIRO EN EL LOCAL O ENVÍO $3.000";
+  document.querySelector(".topbanner").textContent = "ENVIOS EN EL DIA · LA PLATA · RETIRO EN EL LOCAL O ENVÍO $3.000";
   aplicarModoHorario();
   setHero(0);
   cicloHero();
