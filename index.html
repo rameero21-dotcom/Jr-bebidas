@@ -132,7 +132,6 @@ button:active{transform:scale(.94)}
 .card.promo{border-color:#f5d5a8}
 .promo-badge{position:absolute;top:8px;left:8px;background:var(--negro);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:2px;letter-spacing:.5px;z-index:2}
 .promo-badge.super{background:var(--rojo);color:#fff}
-.ahorro-badge{position:absolute;top:8px;right:8px;background:#eaf6ee;color:#166534;font-size:9px;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.2px;z-index:2}
 .pct-badge{
   position:absolute;top:8px;right:8px;z-index:2;background:var(--rojo);color:#fff;border-radius:50%;
   width:34px;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -728,23 +727,23 @@ const ordenCat=["promos","cerveza","aperitivos","whisky","blancas","vino","espum
 
 const prods=[
 // OFERTAS
-{id:"pr3",cat:"promos",n:"Promo Fernet Branca 1lt",d:"Branca 1lt + 2 Cocas 2,5lt",p:34000,pe:34000,pn:37400,comp:[{id:"ap1",q:1},{id:"s4",q:2}],tag:"promo",img:"images/productos/pr3-promo-fernet-branca-1l.jpg"},
-{id:"pr4",cat:"promos",n:"Promo Fernet Branca 750",d:"Branca 750ml + 2 Cocas 2,5lt",p:28000,pe:28000,pn:30800,comp:[{id:"ap2",q:1},{id:"s4",q:2}],tag:"promo",img:"images/productos/pr4-promo-fernet-branca-750-sinhielo.jpg"},
-{id:"pr20",cat:"promos",n:"Promo Fernet Branca 450",d:"Branca 450ml + 1 Coca 2,5lt",p:19600,pe:19600,pn:21600,comp:[{id:"ap3",q:1},{id:"s4",q:1}],tag:"promo",img:"images/productos/pr20-promo-fernet-branca-450.jpg"},
-{id:"pr5",cat:"promos",n:"Promo Smirnoff",d:"Smirnoff + 2 jugos Baggio 1lt",p:11700,pe:11700,pn:12900,comp:[{id:"bb1",q:1},{id:"s22",q:2}],tag:"promo",img:"images/productos/pr5-promo-smirloo.jpg"},
-{id:"pr6",cat:"promos",n:"Promo Speed",d:"Smirnoff + 4 Speed 250ml",p:13800,pe:13800,pn:15200,comp:[{id:"bb1",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr6-promo-speed.jpg"},
-{id:"pr16",cat:"promos",n:"Promo Smirnoff Saborizado",d:"Smirnoff saborizado + 2 jugos Baggio 1lt",p:13500,pe:13500,pn:14900,comp:[{id:"bb2",q:1},{id:"s22",q:2}],tag:"promo",img:"images/productos/pr16-promo-smirnoff-saborizado.jpg"},
-{id:"pr17",cat:"promos",n:"Promo Smirnoff Saborizado Speed",d:"Smirnoff saborizado + 4 Speed 250ml",p:15600,pe:15600,pn:17200,comp:[{id:"bb2",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr17-promo-smirnoff-saborizado-speed.jpg"},
-{id:"pr7",cat:"promos",n:"Promo Sky",d:"Sky regular + 4 Speed 250ml",p:16000,pe:16000,pn:17600,comp:[{id:"bb8",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr7-promo-sky.jpg"},
-{id:"pr8",cat:"promos",n:"Promo Sky Sab",d:"Sky Saborizado + 4 Speed 250ml",p:19100,pe:19100,pn:21000,comp:[{id:"bb10",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr8-promo-sky-sab.jpg"},
-{id:"pr9",cat:"promos",n:"Promo Red Label 750",d:"Red Label 750 + 4 Speed 250ml",p:35700,pe:35700,pn:39300,comp:[{id:"w13",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr9-promo-red-label-750.jpg"},
-{id:"pr11",cat:"promos",n:"Promo Spritz",d:"Aperol + Chandon + jugo 1lt + tonica Paso de los Toros 1,5lt",p:35000,pe:35000,pn:38500,comp:[{id:"ap8",q:1},{id:"e1",q:1},{id:"s22",q:1},{id:"s20",q:1}],tag:"promo",img:"images/productos/pr11-promo-spritz.jpg"},
-{id:"pr12",cat:"promos",n:"Promo Chandon",d:"Chandon + 4 Speed 250ml",p:24000,pe:24000,pn:26400,comp:[{id:"e1",q:1},{id:"s1",q:4}],tag:"promo",img:"images/productos/pr12-promo-chandoski.jpg"},
-{id:"pr13",cat:"promos",n:"Promo Jagger",d:"Jagermeister + 4 Monster",p:43300,pe:43300,pn:47600,comp:[{id:"ap9",q:1},{id:"s3",q:4}],tag:"promo",img:"images/productos/pr13-promo-jaggerboom.jpg"},
-{id:"pr14",cat:"promos",n:"Promo Gin Tonic",d:"Merle + 2 tonicas Paso de los Toros 1,5lt",p:17600,pe:17600,pn:19400,comp:[{id:"bb23",q:1},{id:"s20",q:2}],tag:"promo",img:"images/productos/pr14-promo-gin-tonic.jpg"},
-{id:"pr18",cat:"promos",n:"Promo Beefeater",d:"Beefeater Clasico 700ml + 2 tonicas Paso de los Toros 1,5L",p:26900,pe:26900,pn:29600,comp:[{id:"bb16",q:1},{id:"s20",q:2}],tag:"promo",img:"images/productos/pr18-promo-beefeater.jpg"},
-{id:"pr15",cat:"promos",n:"Promo Malibu",d:"Malibu + 1 Coca 2,5lt",p:20300,pe:20300,pn:22300,comp:[{id:"w5",q:1},{id:"s4",q:1}],tag:"promo",img:"images/productos/pr15-promo-malibu.jpg"},
-{id:"pr19",cat:"promos",n:"Promo Malibu Baggio",d:"Malibu + 2 Baggio Naranja 1L",p:19500,pe:19500,pn:21500,comp:[{id:"w5",q:1},{id:"s22",q:2}],tag:"promo",img:"images/productos/pr19-promo-malibu-baggio.jpg"},
+{id:"pr3",cat:"promos",n:"Promo Fernet Branca 1lt",d:"Branca 1lt + 2 Cocas 2,5lt",p:34000,pe:34000,pn:37400,tag:"promo",img:"images/productos/pr3-promo-fernet-branca-1l.jpg"},
+{id:"pr4",cat:"promos",n:"Promo Fernet Branca 750",d:"Branca 750ml + 2 Cocas 2,5lt",p:28000,pe:28000,pn:30800,tag:"promo",img:"images/productos/pr4-promo-fernet-branca-750-sinhielo.jpg"},
+{id:"pr20",cat:"promos",n:"Promo Fernet Branca 450",d:"Branca 450ml + 1 Coca 2,5lt",p:19600,pe:19600,pn:21600,tag:"promo",img:"images/productos/pr20-promo-fernet-branca-450.jpg"},
+{id:"pr5",cat:"promos",n:"Promo Smirnoff",d:"Smirnoff + 2 jugos Baggio 1lt",p:11700,pe:11700,pn:12900,tag:"promo",img:"images/productos/pr5-promo-smirloo.jpg"},
+{id:"pr6",cat:"promos",n:"Promo Speed",d:"Smirnoff + 4 Speed 250ml",p:13800,pe:13800,pn:15200,tag:"promo",img:"images/productos/pr6-promo-speed.jpg"},
+{id:"pr16",cat:"promos",n:"Promo Smirnoff Saborizado",d:"Smirnoff saborizado + 2 jugos Baggio 1lt",p:13500,pe:13500,pn:14900,tag:"promo",img:"images/productos/pr16-promo-smirnoff-saborizado.jpg"},
+{id:"pr17",cat:"promos",n:"Promo Smirnoff Saborizado Speed",d:"Smirnoff saborizado + 4 Speed 250ml",p:15600,pe:15600,pn:17200,tag:"promo",img:"images/productos/pr17-promo-smirnoff-saborizado-speed.jpg"},
+{id:"pr7",cat:"promos",n:"Promo Sky",d:"Sky regular + 4 Speed 250ml",p:16000,pe:16000,pn:17600,tag:"promo",img:"images/productos/pr7-promo-sky.jpg"},
+{id:"pr8",cat:"promos",n:"Promo Sky Sab",d:"Sky Saborizado + 4 Speed 250ml",p:19100,pe:19100,pn:21000,tag:"promo",img:"images/productos/pr8-promo-sky-sab.jpg"},
+{id:"pr9",cat:"promos",n:"Promo Red Label 750",d:"Red Label 750 + 4 Speed 250ml",p:35700,pe:35700,pn:39300,tag:"promo",img:"images/productos/pr9-promo-red-label-750.jpg"},
+{id:"pr11",cat:"promos",n:"Promo Spritz",d:"Aperol + Chandon + jugo 1lt + tonica Paso de los Toros 1,5lt",p:35000,pe:35000,pn:38500,tag:"promo",img:"images/productos/pr11-promo-spritz.jpg"},
+{id:"pr12",cat:"promos",n:"Promo Chandon",d:"Chandon + 4 Speed 250ml",p:24000,pe:24000,pn:26400,tag:"promo",img:"images/productos/pr12-promo-chandoski.jpg"},
+{id:"pr13",cat:"promos",n:"Promo Jagger",d:"Jagermeister + 4 Monster",p:43300,pe:43300,pn:47600,tag:"promo",img:"images/productos/pr13-promo-jaggerboom.jpg"},
+{id:"pr14",cat:"promos",n:"Promo Gin Tonic",d:"Merle + 2 tonicas Paso de los Toros 1,5lt",p:17600,pe:17600,pn:19400,tag:"promo",img:"images/productos/pr14-promo-gin-tonic.jpg"},
+{id:"pr18",cat:"promos",n:"Promo Beefeater",d:"Beefeater Clasico 700ml + 2 tonicas Paso de los Toros 1,5L",p:26900,pe:26900,pn:29600,tag:"promo",img:"images/productos/pr18-promo-beefeater.jpg"},
+{id:"pr15",cat:"promos",n:"Promo Malibu",d:"Malibu + 1 Coca 2,5lt",p:20300,pe:20300,pn:22300,tag:"promo",img:"images/productos/pr15-promo-malibu.jpg"},
+{id:"pr19",cat:"promos",n:"Promo Malibu Baggio",d:"Malibu + 2 Baggio Naranja 1L",p:19500,pe:19500,pn:21500,tag:"promo",img:"images/productos/pr19-promo-malibu-baggio.jpg"},
 // CERVEZAS
 {id:"c2",cat:"cerveza",n:"Schneider x6 473ml",d:null,p:9900,pe:9900,pn:10900,tag:"promo",img:"images/productos/c2-schneider-x6.jpg"},
 {id:"c3",cat:"cerveza",n:"Amstel x6 473ml",d:null,p:9600,pe:9600,pn:10600,tag:"promo",img:"images/productos/c3-amstel-x6.jpg"},
@@ -1067,9 +1066,6 @@ function cardHtml(p){
   const btnTxt = q > 0 ? "En el pedido (" + q + ")" : "+ Agregar";
   const btnClass = q > 0 ? "abtn si" : "abtn";
   const badge = p.tag === "promo" ? '<div class="promo-badge">PROMO</div>' : p.tag === "super" ? '<div class="promo-badge super">SUPER PROMO</div>' : "";
-  const ahorro = ahorroPromo(p);
-  const ahorroBadge = ahorro > 0 ? '<div class="ahorro-badge">Ahorrás '+fmt(ahorro)+'</div>' : "";
-  const precioOld = ahorro > 0 ? '<span class="pprice-old">'+fmt(precioVigente(p)+ahorro)+'</span>' : "";
   const desc = p.d ? '<div class="pdesc">'+p.d+'</div>' : "";
   const varSel = p.v ? '<select class="pvar" id="vs_'+p.id+'">' + p.v.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join("") + '</select>' : "";
   const foto = p.img
@@ -1078,7 +1074,6 @@ function cardHtml(p){
   const cant = qtySel[p.id] || 1;
   return '<div class="card reveal'+(p.tag==="promo"||p.tag==="super"?" promo":"")+'">'+
     badge +
-    ahorroBadge +
     foto +
     '<div class="pinfo">'+
       '<div class="pcat">'+nomCat[p.cat]+'</div>'+
@@ -1086,7 +1081,7 @@ function cardHtml(p){
       desc +
       varSel +
       '<div class="pprice-row">'+
-        precioOld+'<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
+        '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
       '</div>'+
       '<div class="addrow">'+
         '<div class="stepwrap">'+
@@ -1198,17 +1193,14 @@ function abrirFicha(id){
     ? '<img src="'+p.img+'" alt="'+p.n+'">'
     : '<div class="pm-icon '+claseCat[p.cat]+'">'+iconCat[p.cat]+'</div>';
   var descHtml = p.d ? '<p class="pm-desc">'+p.d+'</p>' : '';
-  var ahorroFicha = ahorroPromo(p);
-  var precioOldFicha = ahorroFicha > 0 ? '<span class="pprice-old">'+fmt(precioVigente(p)+ahorroFicha)+'</span>' : '';
   document.getElementById("pmBody").innerHTML =
     '<div class="pm-foto">'+fotoHtml+'</div>'+
     '<div class="pm-cat">'+nomCat[p.cat]+'</div>'+
     '<div class="pm-name">'+p.n+'</div>'+
     descHtml +
     '<div class="pprice-row">'+
-      precioOldFicha+'<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
+      '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">'+(ESNOCHE?'solo transferencia':'efectivo o transferencia')+'</span>'+
     '</div>'+
-    (ahorroFicha > 0 ? '<div class="ahorro-badge" style="position:static;display:inline-block;margin-bottom:10px">Ahorrás '+fmt(ahorroFicha)+'</div>' : '')+
     '<button class="abtn" style="padding:12px" onclick="agregar(\''+id+'\');cerrarFicha()">+ Agregar al pedido</button>';
   document.getElementById("pmOv").classList.add("on");
   document.body.style.overflow = "hidden";
@@ -1309,22 +1301,6 @@ function buscarProd(id){
   for (var i=0;i<prods.length;i++) if (prods[i].id===id) return prods[i];
   return null;
 }
-/* Ahorro de una promo: precio vigente de sus componentes comprados
-   sueltos, menos el precio vigente de la promo. Usa siempre el mismo
-   horario (dia o noche) para ambos lados de la cuenta, asi que el
-   cartel es correcto tanto de dia como de noche. */
-function ahorroPromo(pr){
-  if (!pr || !pr.comp) return 0;
-  var suma = 0;
-  for (var i=0;i<pr.comp.length;i++){
-    var c = pr.comp[i];
-    var cp = buscarProd(c.id);
-    if (!cp) return 0;
-    suma += precioVigente(cp) * c.q;
-  }
-  return suma - precioVigente(pr);
-}
-
 function calcSubtotal() {
   var t = 0;
   for (var k in carrito) {
