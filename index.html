@@ -132,6 +132,7 @@ button:active{transform:scale(.94)}
 .card.promo{border-color:#f5d5a8}
 .promo-badge{position:absolute;top:8px;left:8px;background:var(--negro);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:2px;letter-spacing:.5px;z-index:2}
 .promo-badge.super{background:var(--rojo);color:#fff}
+.stock-badge{position:absolute;top:8px;right:8px;background:#777;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:2px;letter-spacing:.5px;z-index:2}
 .pct-badge{
   position:absolute;top:8px;right:8px;z-index:2;background:var(--rojo);color:#fff;border-radius:50%;
   width:34px;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -161,6 +162,8 @@ button:active{transform:scale(.94)}
 .abtn:hover{background:var(--rojo-osc);transform:scale(1.045);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .abtn.si{background:#166534}
 .abtn.pulse{transform:scale(1.06)}
+.abtn:disabled{background:#aaa;cursor:not-allowed}
+.abtn:disabled:hover{background:#aaa;transform:none;box-shadow:none}
 .noenc{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--sub);font-size:14px}
 .ordbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .ordchip{background:#f2f2f2;border:1px solid #e5e5e5;color:#555;font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:16px;cursor:pointer;font-family:"PT Sans",sans-serif}
@@ -787,7 +790,7 @@ const prods=[
 {id:"bb16",cat:"blancas",n:"Beefeater Clasico 700ml",d:null,p:25000,pe:25000,pn:27500,tag:null,img:"images/productos/bb15-beefeater-clasico-1l.jpg"},
 {id:"bb37",cat:"blancas",n:"Beefeater Pink",d:null,p:31000,pe:31000,pn:34100,tag:null,img:"images/productos/bb37-beefeater-pink.jpg"},
 {id:"bb32",cat:"blancas",n:"Gordon's Original",d:null,p:15000,pe:15000,pn:16500,tag:null,img:"images/productos/bb32-gordons-original.jpg"},
-{id:"bb30",cat:"blancas",n:"Gordon's Pink",d:null,p:16000,pe:16000,pn:17600,tag:null,img:"images/productos/bb30-gordons-pink.jpg"},
+{id:"bb30",cat:"blancas",n:"Gordon's Pink",d:null,p:16000,pe:16000,pn:17600,tag:null,stock:false,img:"images/productos/bb30-gordons-pink.jpg"},
 {id:"bb31",cat:"blancas",n:"Gordon's Passion Fruit",d:null,p:16000,pe:16000,pn:17600,tag:null,img:"images/productos/bb31-gordons-passionfruit.jpg"},
 {id:"bb23",cat:"blancas",n:"Merle",d:null,p:11000,pe:11000,pn:12100,tag:null,img:"images/productos/bb23-merle.jpg"},
 // VINOS
@@ -1052,18 +1055,31 @@ function renderBusqueda(body){
 }
 
 function cardHtml(p){
+  const sinStock = p.stock === false;
   const q = carrito[p.id] ? carrito[p.id].qty : 0;
   const btnTxt = q > 0 ? "En el pedido (" + q + ")" : "+ Agregar";
   const btnClass = q > 0 ? "abtn si" : "abtn";
   const badge = p.tag === "promo" ? '<div class="promo-badge">PROMO</div>' : p.tag === "super" ? '<div class="promo-badge super">SUPER PROMO</div>' : "";
+  const stockBadge = sinStock ? '<div class="stock-badge">SIN STOCK</div>' : "";
   const desc = p.d ? '<div class="pdesc">'+p.d+'</div>' : "";
   const varSel = p.v ? '<select class="pvar" id="vs_'+p.id+'">' + p.v.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join("") + '</select>' : "";
   const foto = p.img
     ? '<div class="pimg pimg-foto" onclick="abrirFicha(\''+p.id+'\')"><img src="'+p.img+'" alt="'+p.n+'" loading="lazy"></div>'
     : '<div class="pimg '+claseCat[p.cat]+'" onclick="abrirFicha(\''+p.id+'\')">'+iconCat[p.cat]+'</div>';
   const cant = qtySel[p.id] || 1;
+  const addrow = sinStock
+    ? '<div class="addrow"><button class="abtn" disabled>Sin stock</button></div>'
+    : '<div class="addrow">'+
+        '<div class="stepwrap">'+
+          '<button type="button" class="stepbtn" onclick="cambiarQtySel(\''+p.id+'\',-1)">&minus;</button>'+
+          '<span class="stepval" id="qs_'+p.id+'">'+cant+'</span>'+
+          '<button type="button" class="stepbtn" onclick="cambiarQtySel(\''+p.id+'\',1)">+</button>'+
+        '</div>'+
+        '<button class="'+btnClass+'" id="ab'+p.id+'" onclick="agregar(\''+p.id+'\')">'+btnTxt+'</button>'+
+      '</div>';
   return '<div class="card reveal'+(p.tag==="promo"||p.tag==="super"?" promo":"")+'">'+
     badge +
+    stockBadge +
     foto +
     '<div class="pinfo">'+
       '<div class="pcat">'+nomCat[p.cat]+'</div>'+
@@ -1073,14 +1089,7 @@ function cardHtml(p){
       '<div class="pprice-row">'+
         '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">efectivo o transferencia</span>'+
       '</div>'+
-      '<div class="addrow">'+
-        '<div class="stepwrap">'+
-          '<button type="button" class="stepbtn" onclick="cambiarQtySel(\''+p.id+'\',-1)">&minus;</button>'+
-          '<span class="stepval" id="qs_'+p.id+'">'+cant+'</span>'+
-          '<button type="button" class="stepbtn" onclick="cambiarQtySel(\''+p.id+'\',1)">+</button>'+
-        '</div>'+
-        '<button class="'+btnClass+'" id="ab'+p.id+'" onclick="agregar(\''+p.id+'\')">'+btnTxt+'</button>'+
-      '</div>'+
+      addrow +
     '</div>'+
   '</div>';
 }
@@ -1191,7 +1200,9 @@ function abrirFicha(id){
     '<div class="pprice-row">'+
       '<span class="pprice">'+fmt(precioVigente(p))+'</span><span class="pprice-tag">efectivo o transferencia</span>'+
     '</div>'+
-    '<button class="abtn" style="padding:12px" onclick="agregar(\''+id+'\');cerrarFicha()">+ Agregar al pedido</button>';
+    (p.stock === false
+      ? '<button class="abtn" style="padding:12px" disabled>Sin stock</button>'
+      : '<button class="abtn" style="padding:12px" onclick="agregar(\''+id+'\');cerrarFicha()">+ Agregar al pedido</button>');
   document.getElementById("pmOv").classList.add("on");
   document.body.style.overflow = "hidden";
 }
